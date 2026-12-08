@@ -180,6 +180,93 @@ a.card:hover {
 }
 .sim-stage strong { color: var(--gold); display: block; font-size: 1.3rem; margin-bottom: 8px; font-family: Georgia, serif; }
 
+/* Menú desplegable */
+.nav { align-items: center; }
+.dropdown { position: relative; }
+.dropdown > a::after { content: " ▾"; font-size: 0.75em; }
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  padding-top: 10px;
+  min-width: 280px;
+}
+.dropdown-menu ul {
+  list-style: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+.dropdown-menu li a { white-space: nowrap; display: block; padding: 8px 12px; border-radius: 8px; color: var(--text); }
+.dropdown-menu li a:hover { background: var(--bg-2); color: var(--gold-2); }
+.dropdown-menu li.sub a { padding-left: 26px; font-size: 0.9rem; color: var(--muted); }
+.dropdown-menu .soon-tag { font-size: 0.7rem; color: var(--gold); margin-left: 6px; }
+.dropdown:hover .dropdown-menu, .dropdown:focus-within .dropdown-menu { display: block; }
+
+/* Portada con Shugo */
+.hero-home {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 64px 0 48px;
+}
+.hero-home .copy { text-align: left; }
+.hero-home h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.2rem, 8vw, 5.5rem);
+  letter-spacing: 0.12em;
+  line-height: 1.05;
+  background: linear-gradient(180deg, var(--gold-2), var(--gold) 55%, #a87b2e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-home h1 span { display: block; font-size: 0.38em; letter-spacing: 0.3em; margin-top: 8px; }
+.hero-home .tag { color: var(--teal); text-transform: uppercase; letter-spacing: 0.3em; font-size: 0.8rem; margin-bottom: 14px; }
+.hero-home p.lead { color: var(--muted); font-size: 1.1rem; margin: 18px 0 26px; max-width: 520px; }
+.hero-home .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.shugo-frame { position: relative; justify-self: center; max-width: 400px; width: 100%; }
+.shugo-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  display: block;
+  border-radius: 20px;
+  border: 1px solid rgba(227, 185, 100, 0.45);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 60px rgba(227, 185, 100, 0.12);
+}
+.shugo-badge {
+  display: table;
+  margin: 14px auto 0;
+  background: var(--bg);
+  border: 1px solid var(--gold);
+  color: var(--gold-2);
+  font-family: Georgia, serif;
+  padding: 8px 18px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+}
+
+/* Migas de pan */
+.crumbs { font-size: 0.85rem; color: var(--muted); padding-top: 32px; }
+.crumbs a { color: var(--muted); }
+.crumbs a:hover { color: var(--gold-2); }
+.crumbs span.sep { margin: 0 8px; opacity: 0.5; }
+
+.page-head { padding: 18px 0 28px; }
+.page-head .kicker { color: var(--teal); letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.8rem; }
+.page-head h1 { font-family: Georgia, serif; font-size: clamp(2rem, 5vw, 3rem); color: var(--gold-2); margin-top: 6px; }
+.page-head p { color: var(--muted); margin-top: 8px; max-width: 700px; }
+
+.card .arrow { color: var(--gold); font-weight: 600; font-size: 0.9rem; }
+.card.feature { border-color: rgba(227, 185, 100, 0.5); }
+
 footer {
   border-top: 1px solid var(--line);
   padding: 24px;
@@ -192,4 +279,11 @@ footer {
   .topbar { padding: 14px 18px; }
   .brand span { display: none; }
   .creator { grid-template-columns: 1fr; }
+  .hero-home { grid-template-columns: 1fr; padding-top: 40px; }
+  .hero-home .copy { text-align: center; }
+  .hero-home p.lead { margin-left: auto; margin-right: auto; }
+  .hero-home .actions { justify-content: center; }
+  .shugo-frame { max-width: 300px; margin-bottom: 24px; }
+  .nav > a.hide-sm { display: none; }
+  .dropdown-menu { right: -60px; }
 }

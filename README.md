@@ -1,18 +1,23 @@
-# LUDRA
+# Simuladores de AION 2
 
-Simuladores gratuitos en español para practicar mecánicas de jefes de AION 2. Proyecto de la comunidad hecho por Zinckon.
+Simuladores gratuitos en español para practicar mecánicas de Expediciones, Mazmorras y Santuarios de AION 2. Proyecto de la comunidad hecho por Zinckon (La Academia Shugo).
 
-## Estructura
+Web: https://ludra-zinckon.pages.dev
 
-- `index.html`: página principal con todos los simuladores
-- `zikel.html`: Ludra: Zikel Mecánica (se abre en `/zikel`)
-- `urugugu.html`: Ludra: Urugugu Mecánica (se abre en `/urugugu`)
+## Mapa del sitio
+
+- `index.html` → `/` portada
+- `expedicion.html` → `/expedicion` (en desarrollo)
+- `mazmorras.html` → `/mazmorras` (en desarrollo)
+- `santuario.html` → `/santuario`
+  - `ludra.html` → `/ludra` Forja Abismal: Ludra
+    - `ludra-draupnir.html`, `ludra-urugugu.html`, `ludra-zikel.html`, `ludra-bingo.html`, `ludra-deus.html`, `ludra-orbes.html`, `ludra-completa.html`
+  - `purificatorio.html` → `/purificatorio` Purificatorio de Erosión (en desarrollo)
 - `style.css`: estilos compartidos
+- `shugo.webp`: imagen del Shugo de la portada
+- `zikel.html`, `urugugu.html`: redirigen a las direcciones nuevas
 
-## Agregar un simulador nuevo
+## Agregar un simulador
 
-1. Copiá `zikel.html` con el nombre del jefe (por ejemplo `nuevo-jefe.html`).
-2. Cambiá el título y reemplazá la sección `#sim` por el juego.
-3. Agregá una tarjeta en `index.html` que apunte a `/nuevo-jefe`.
-
+En la página de la mecánica, reemplazá la sección `<section class="sim-stage" id="sim">` por el juego.
 Cada cambio que se sube a GitHub se publica solo en Cloudflare Pages.

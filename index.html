@@ -3,52 +3,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LUDRA · Simuladores de mecánicas de AION 2</title>
-  <meta name="description" content="LUDRA: simuladores gratuitos en español para practicar mecánicas de jefes de AION 2. Un proyecto de Zinckon para la comunidad.">
-  <meta property="og:title" content="LUDRA · Simuladores de mecánicas de AION 2">
-  <meta property="og:description" content="Practicá las mecánicas de los jefes de AION 2 gratis, en español.">
+  <title>AION 2 · Simuladores de mecánicas | La Academia Shugo</title>
+  <meta name="description" content="Simuladores gratuitos en español para practicar mecánicas de Expediciones, Mazmorras y Santuarios de AION 2. Por Zinckon.">
+  <meta property="og:title" content="AION 2 · Simuladores de mecánicas | La Academia Shugo">
+  <meta property="og:description" content="Simuladores gratuitos en español para practicar mecánicas de Expediciones, Mazmorras y Santuarios de AION 2. Por Zinckon.">
+  <meta property="og:image" content="/shugo.webp">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <header class="topbar">
-    <a href="/" class="brand">LUDRA <span>by Zinckon</span></a>
+    <a href="/" class="brand">AION 2 <span>Simuladores · por Zinckon</span></a>
     <nav class="nav">
-      <a href="#simuladores">Simuladores</a>
-      <a href="#creador">Creador</a>
+      <a href="/" class="hide-sm">Inicio</a>
+      <div class="dropdown">
+        <a href="/#simuladores">Simuladores</a>
+        <div class="dropdown-menu">
+          <ul>
+            <li><a href="/expedicion">Expedición <span class="soon-tag">pronto</span></a></li>
+            <li><a href="/mazmorras">Mazmorras diarias <span class="soon-tag">pronto</span></a></li>
+            <li><a href="/santuario">Santuario</a></li>
+            <li class="sub"><a href="/ludra">Forja Abismal: Ludra</a></li>
+            <li class="sub"><a href="/ludra-draupnir">Mecánica Draupnir</a></li>
+            <li class="sub"><a href="/ludra-urugugu">Mecánica Urugugu</a></li>
+            <li class="sub"><a href="/ludra-zikel">Mecánica Zikel</a></li>
+            <li class="sub"><a href="/ludra-bingo">Mecánica Bingo</a></li>
+            <li class="sub"><a href="/ludra-deus">Mecánica Deus</a></li>
+            <li class="sub"><a href="/ludra-orbes">Mecánica Orbes</a></li>
+            <li class="sub"><a href="/ludra-completa">Mecánica Completa</a></li>
+            <li class="sub"><a href="/purificatorio">Purificatorio de Erosión <span class="soon-tag">pronto</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <a href="/#creador">Creador</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="tag">Simuladores de mecánicas · AION 2</div>
-      <h1>LUDRA</h1>
-      <p class="lead">Practicá las mecánicas de los jefes antes de entrar a la mazmorra. Gratis, en español y hecho para la comunidad.</p>
-      <div class="divider"></div>
+    <section class="hero-home">
+      <div class="copy">
+        <div class="tag">Simuladores de mecánicas</div>
+        <h1>AION 2<span>Simuladores</span></h1>
+        <p class="lead">Practicá las mecánicas de Expediciones, Mazmorras y Santuarios antes de entrar. Gratis, en español y hecho para la comunidad por La Academia Shugo.</p>
+        <div class="actions">
+          <a class="btn solid" href="#simuladores">Ver simuladores</a>
+          <a class="btn" href="https://www.youtube.com/@zinckon2488" target="_blank" rel="noopener">Guías en YouTube</a>
+        </div>
+      </div>
+      <div class="shugo-frame">
+        <img src="/shugo.webp" alt="Shugo, mascota de La Academia Shugo" width="800" height="800">
+        <div class="shugo-badge">La Academia Shugo</div>
+      </div>
     </section>
 
     <section id="simuladores">
       <h2 class="section-title">Simuladores</h2>
-      <div class="grid">
-        <a class="card" href="/zikel">
-          <span class="kicker">Ludra</span>
-          <h3>Zikel Mecánica</h3>
-          <p>Entrená las mecánicas de Zikel: posicionamiento, esquives y tiempos de reacción.</p>
+    <div class="grid">
+        <a class="card" href="/expedicion">
+          <span class="kicker">AION 2</span>
+          <h3>Expedición</h3>
+          <p>Simuladores de las mecánicas de las Expediciones.</p>
           <span class="badge soon">En desarrollo</span>
         </a>
-        <a class="card" href="/urugugu">
-          <span class="kicker">Ludra</span>
-          <h3>Urugugu Mecánica</h3>
-          <p>Practicá las mecánicas de Urugugu del Santuario de Ludra paso a paso.</p>
+        <a class="card" href="/mazmorras">
+          <span class="kicker">AION 2</span>
+          <h3>Mazmorras diarias</h3>
+          <p>Practicá las mecánicas de las mazmorras diarias.</p>
           <span class="badge soon">En desarrollo</span>
         </a>
-        <div class="card locked">
-          <span class="kicker">Ludra</span>
-          <h3>Próximo jefe</h3>
-          <p>Nuevos simuladores en camino. Seguí el canal para enterarte primero.</p>
-          <span class="badge">Próximamente</span>
-        </div>
-      </div>
+        <a class="card feature" href="/santuario">
+          <span class="kicker">AION 2</span>
+          <h3>Santuario</h3>
+          <p>Forja Abismal: Ludra y Purificatorio de Erosión.</p>
+          <span class="arrow">Entrar →</span>
+        </a>
+    </div>
     </section>
 
     <section id="creador" class="creator">
@@ -63,10 +92,12 @@
         <a class="btn solid" href="#" target="_blank" rel="noopener">Donar</a>
       </div>
     </section>
+
   </main>
 
   <footer>
-    LUDRA · Proyecto gratuito de la comunidad hecho por Zinckon. AION 2 es marca de NCSOFT; este sitio no está afiliado oficialmente.
+    Simuladores de AION 2 · Proyecto gratuito de la comunidad hecho por Zinckon · La Academia Shugo.<br>
+    AION 2 es marca de NCSOFT; este sitio no está afiliado oficialmente.
   </footer>
 </body>
 </html>
