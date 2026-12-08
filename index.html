@@ -3,101 +3,107 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AION 2 · Simuladores de mecánicas | La Academia Shugo</title>
-  <meta name="description" content="Simuladores gratuitos en español para practicar mecánicas de Expediciones, Mazmorras y Santuarios de AION 2. Por Zinckon.">
+  <title data-i18n-title="home.doc">AION 2 · Simuladores de mecánicas | La Academia Shugo</title>
+  <meta name="description" content="Simuladores gratuitos para practicar mecánicas de Expediciones, Mazmorras y Santuarios de AION 2. Por Zinckon.">
   <meta property="og:title" content="AION 2 · Simuladores de mecánicas | La Academia Shugo">
-  <meta property="og:description" content="Simuladores gratuitos en español para practicar mecánicas de Expediciones, Mazmorras y Santuarios de AION 2. Por Zinckon.">
+  <meta property="og:description" content="Simuladores gratuitos para practicar mecánicas de Expediciones, Mazmorras y Santuarios de AION 2. Por Zinckon.">
   <meta property="og:image" content="/shugo.webp">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
   <link rel="stylesheet" href="/style.css">
+  <script src="/i18n.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a href="/" class="brand">AION 2 <span>Simuladores · por Zinckon</span></a>
+    <a href="/" class="brand">AION 2 <span>by Zinckon</span></a>
     <nav class="nav">
-      <a href="/" class="hide-sm">Inicio</a>
+      <a href="/" class="hide-sm"><span data-i18n="nav.home">Inicio</span></a>
       <div class="dropdown">
-        <a href="/#simuladores">Simuladores</a>
+        <a href="/#simuladores"><span data-i18n="nav.sims">Simuladores</span></a>
         <div class="dropdown-menu">
           <ul>
-            <li><a href="/expedicion">Expedición <span class="soon-tag">pronto</span></a></li>
-            <li><a href="/mazmorras">Mazmorras diarias <span class="soon-tag">pronto</span></a></li>
-            <li><a href="/santuario">Santuario</a></li>
-            <li class="sub"><a href="/ludra">Forja Abismal: Ludra</a></li>
-            <li class="sub"><a href="/ludra-draupnir">Mecánica Draupnir</a></li>
-            <li class="sub"><a href="/ludra-urugugu">Mecánica Urugugu</a></li>
-            <li class="sub"><a href="/ludra-zikel">Mecánica Zikel</a></li>
-            <li class="sub"><a href="/ludra-bingo">Mecánica Bingo</a></li>
-            <li class="sub"><a href="/ludra-deus">Mecánica Deus</a></li>
-            <li class="sub"><a href="/ludra-orbes">Mecánica Orbes</a></li>
-            <li class="sub"><a href="/ludra-completa">Mecánica Completa</a></li>
-            <li class="sub"><a href="/purificatorio">Purificatorio de Erosión <span class="soon-tag">pronto</span></a></li>
+            <li><a href="/expedicion"><span data-i18n="sec.expedition">Expedición</span> <span data-i18n="nav.soon" class="soon-tag">pronto</span></a></li>
+            <li><a href="/mazmorras"><span data-i18n="sec.dungeons">Mazmorras diarias</span> <span data-i18n="nav.soon" class="soon-tag">pronto</span></a></li>
+            <li><a href="/santuario"><span data-i18n="sec.sanctuary">Santuario</span></a></li>
+            <li class="sub"><a href="/ludra"><span data-i18n="sec.ludra">Forja Abismal: Ludra</span></a></li>
+            <li class="sub"><a href="/ludra-draupnir"><span data-i18n="mech.title" data-i18n-args='{"name": "Draupnir"}'>Mecánica Draupnir</span></a></li>
+            <li class="sub"><a href="/ludra-urugugu"><span data-i18n="mech.title" data-i18n-args='{"name": "Urugugu"}'>Mecánica Urugugu</span></a></li>
+            <li class="sub"><a href="/ludra-zikel"><span data-i18n="mech.title" data-i18n-args='{"name": "Zikel"}'>Mecánica Zikel</span></a></li>
+            <li class="sub"><a href="/ludra-bingo"><span data-i18n="mech.title" data-i18n-args='{"name": "Bingo"}'>Mecánica Bingo</span></a></li>
+            <li class="sub"><a href="/ludra-deus"><span data-i18n="mech.title" data-i18n-args='{"name": "Deus"}'>Mecánica Deus</span></a></li>
+            <li class="sub"><a href="/ludra-orbes"><span data-i18n="mech.title" data-i18n-args='{"name": "@name.orbes"}'>Mecánica Orbes</span></a></li>
+            <li class="sub"><a href="/ludra-completa"><span data-i18n="mech.full">Mecánica Completa</span></a></li>
+            <li class="sub"><a href="/purificatorio"><span data-i18n="sec.purif">Purificatorio de Erosión</span> <span data-i18n="nav.soon" class="soon-tag">pronto</span></a></li>
           </ul>
         </div>
       </div>
-      <a href="/#creador">Creador</a>
+      <a href="/#creador" class="hide-sm"><span data-i18n="nav.creator">Creador</span></a>
+      <div class="lang" id="lang">
+        <button type="button" id="lang-current" class="lang-btn" aria-haspopup="true" aria-label="Idioma: Español">
+          <img src="/flag-ar.svg" alt="" width="24" height="18"><span class="code">ES</span>
+        </button>
+        <div class="lang-menu"><ul id="lang-list"></ul></div>
+      </div>
     </nav>
   </header>
 
   <main>
     <section class="hero-home">
       <div class="copy">
-        <div class="tag">Simuladores de mecánicas</div>
-        <h1>AION 2<span>Simuladores</span></h1>
-        <p class="lead">Practicá las mecánicas de Expediciones, Mazmorras y Santuarios antes de entrar. Gratis, en español y hecho para la comunidad por La Academia Shugo.</p>
+        <div data-i18n="home.tag" class="tag">Simuladores de mecánicas</div>
+        <h1>AION 2<span data-i18n="home.sub">Simuladores</span></h1>
+        <p data-i18n="home.lead" class="lead">Practicá las mecánicas de Expediciones, Mazmorras y Santuarios antes de entrar. Gratis, en varios idiomas y hecho para la comunidad por La Academia Shugo.</p>
         <div class="actions">
-          <a class="btn solid" href="#simuladores">Ver simuladores</a>
-          <a class="btn" href="https://www.youtube.com/@zinckon2488" target="_blank" rel="noopener">Guías en YouTube</a>
+          <a class="btn solid" href="#simuladores"><span data-i18n="home.btn_sims">Ver simuladores</span></a>
+          <a class="btn" href="https://www.youtube.com/@zinckon2488" target="_blank" rel="noopener"><span data-i18n="home.btn_yt">Guías en YouTube</span></a>
         </div>
       </div>
       <div class="shugo-frame">
-        <img src="/shugo.webp" alt="Shugo, mascota de La Academia Shugo" width="800" height="800">
-        <div class="shugo-badge">La Academia Shugo</div>
+        <img src="/shugo.webp" alt="La Academia Shugo" width="800" height="800">
       </div>
     </section>
 
     <section id="simuladores">
-      <h2 class="section-title">Simuladores</h2>
+      <h2 data-i18n="nav.sims" class="section-title">Simuladores</h2>
     <div class="grid">
         <a class="card" href="/expedicion">
           <span class="kicker">AION 2</span>
-          <h3>Expedición</h3>
-          <p>Simuladores de las mecánicas de las Expediciones.</p>
-          <span class="badge soon">En desarrollo</span>
+          <h3 data-i18n="sec.expedition">Expedición</h3>
+          <p data-i18n="card.exp">Simuladores de las mecánicas de las Expediciones.</p>
+          <span data-i18n="badge.dev" class="badge soon">En desarrollo</span>
         </a>
         <a class="card" href="/mazmorras">
           <span class="kicker">AION 2</span>
-          <h3>Mazmorras diarias</h3>
-          <p>Practicá las mecánicas de las mazmorras diarias.</p>
-          <span class="badge soon">En desarrollo</span>
+          <h3 data-i18n="sec.dungeons">Mazmorras diarias</h3>
+          <p data-i18n="card.dun">Practicá las mecánicas de las mazmorras diarias.</p>
+          <span data-i18n="badge.dev" class="badge soon">En desarrollo</span>
         </a>
         <a class="card feature" href="/santuario">
           <span class="kicker">AION 2</span>
-          <h3>Santuario</h3>
-          <p>Forja Abismal: Ludra y Purificatorio de Erosión.</p>
-          <span class="arrow">Entrar →</span>
+          <h3 data-i18n="sec.sanctuary">Santuario</h3>
+          <p data-i18n="card.sanc">Forja Abismal: Ludra y Purificatorio de Erosión.</p>
+          <span data-i18n="badge.enter" class="arrow">Entrar →</span>
         </a>
     </div>
     </section>
 
     <section id="creador" class="creator">
       <div>
-        <h2>Hecho por Zinckon</h2>
-        <p>Guías, tutoriales y consejos de AION 2 en La Academia Shugo. Si los simuladores te sirven, pasate por el canal o apoyá el proyecto.</p>
+        <h2 data-i18n="creator.title">Hecho por Zinckon</h2>
+        <p data-i18n="creator.text">Guías, tutoriales y consejos de AION 2 en La Academia Shugo. Si los simuladores te sirven, pasate por el canal o apoyá el proyecto.</p>
       </div>
       <div class="links">
         <a class="btn" href="https://www.twitch.tv/zinckon" target="_blank" rel="noopener">Twitch</a>
         <a class="btn" href="https://www.youtube.com/@zinckon2488" target="_blank" rel="noopener">YouTube</a>
         <!-- Reemplazá el href por tu link de PayPal (ej: https://paypal.me/TU_USUARIO) -->
-        <a class="btn solid" href="#" target="_blank" rel="noopener">Donar</a>
+        <a class="btn solid" href="#" target="_blank" rel="noopener"><span data-i18n="creator.donate">Donar</span></a>
       </div>
     </section>
 
   </main>
 
   <footer>
-    Simuladores de AION 2 · Proyecto gratuito de la comunidad hecho por Zinckon · La Academia Shugo.<br>
-    AION 2 es marca de NCSOFT; este sitio no está afiliado oficialmente.
+    <span data-i18n="footer.l1">Simuladores de AION 2 · Proyecto gratuito de la comunidad hecho por Zinckon · La Academia Shugo.</span><br>
+    <span data-i18n="footer.l2">AION 2 es marca de NCSOFT; este sitio no está afiliado oficialmente.</span>
   </footer>
 </body>
 </html>

@@ -3,99 +3,106 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Forja Abismal: Ludra · Simuladores AION 2</title>
+  <title data-i18n-title="sec.ludra">Forja Abismal: Ludra · Simuladores AION 2</title>
   <meta name="description" content="Simuladores de las mecánicas de Forja Abismal: Ludra en AION 2.">
   <meta property="og:title" content="Forja Abismal: Ludra · Simuladores AION 2">
   <meta property="og:description" content="Simuladores de las mecánicas de Forja Abismal: Ludra en AION 2.">
   <meta property="og:image" content="/shugo.webp">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
   <link rel="stylesheet" href="/style.css">
+  <script src="/i18n.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a href="/" class="brand">AION 2 <span>Simuladores · por Zinckon</span></a>
+    <a href="/" class="brand">AION 2 <span>by Zinckon</span></a>
     <nav class="nav">
-      <a href="/" class="hide-sm">Inicio</a>
+      <a href="/" class="hide-sm"><span data-i18n="nav.home">Inicio</span></a>
       <div class="dropdown">
-        <a href="/#simuladores">Simuladores</a>
+        <a href="/#simuladores"><span data-i18n="nav.sims">Simuladores</span></a>
         <div class="dropdown-menu">
           <ul>
-            <li><a href="/expedicion">Expedición <span class="soon-tag">pronto</span></a></li>
-            <li><a href="/mazmorras">Mazmorras diarias <span class="soon-tag">pronto</span></a></li>
-            <li><a href="/santuario">Santuario</a></li>
-            <li class="sub"><a href="/ludra">Forja Abismal: Ludra</a></li>
-            <li class="sub"><a href="/ludra-draupnir">Mecánica Draupnir</a></li>
-            <li class="sub"><a href="/ludra-urugugu">Mecánica Urugugu</a></li>
-            <li class="sub"><a href="/ludra-zikel">Mecánica Zikel</a></li>
-            <li class="sub"><a href="/ludra-bingo">Mecánica Bingo</a></li>
-            <li class="sub"><a href="/ludra-deus">Mecánica Deus</a></li>
-            <li class="sub"><a href="/ludra-orbes">Mecánica Orbes</a></li>
-            <li class="sub"><a href="/ludra-completa">Mecánica Completa</a></li>
-            <li class="sub"><a href="/purificatorio">Purificatorio de Erosión <span class="soon-tag">pronto</span></a></li>
+            <li><a href="/expedicion"><span data-i18n="sec.expedition">Expedición</span> <span data-i18n="nav.soon" class="soon-tag">pronto</span></a></li>
+            <li><a href="/mazmorras"><span data-i18n="sec.dungeons">Mazmorras diarias</span> <span data-i18n="nav.soon" class="soon-tag">pronto</span></a></li>
+            <li><a href="/santuario"><span data-i18n="sec.sanctuary">Santuario</span></a></li>
+            <li class="sub"><a href="/ludra"><span data-i18n="sec.ludra">Forja Abismal: Ludra</span></a></li>
+            <li class="sub"><a href="/ludra-draupnir"><span data-i18n="mech.title" data-i18n-args='{"name": "Draupnir"}'>Mecánica Draupnir</span></a></li>
+            <li class="sub"><a href="/ludra-urugugu"><span data-i18n="mech.title" data-i18n-args='{"name": "Urugugu"}'>Mecánica Urugugu</span></a></li>
+            <li class="sub"><a href="/ludra-zikel"><span data-i18n="mech.title" data-i18n-args='{"name": "Zikel"}'>Mecánica Zikel</span></a></li>
+            <li class="sub"><a href="/ludra-bingo"><span data-i18n="mech.title" data-i18n-args='{"name": "Bingo"}'>Mecánica Bingo</span></a></li>
+            <li class="sub"><a href="/ludra-deus"><span data-i18n="mech.title" data-i18n-args='{"name": "Deus"}'>Mecánica Deus</span></a></li>
+            <li class="sub"><a href="/ludra-orbes"><span data-i18n="mech.title" data-i18n-args='{"name": "@name.orbes"}'>Mecánica Orbes</span></a></li>
+            <li class="sub"><a href="/ludra-completa"><span data-i18n="mech.full">Mecánica Completa</span></a></li>
+            <li class="sub"><a href="/purificatorio"><span data-i18n="sec.purif">Purificatorio de Erosión</span> <span data-i18n="nav.soon" class="soon-tag">pronto</span></a></li>
           </ul>
         </div>
       </div>
-      <a href="/#creador">Creador</a>
+      <a href="/#creador" class="hide-sm"><span data-i18n="nav.creator">Creador</span></a>
+      <div class="lang" id="lang">
+        <button type="button" id="lang-current" class="lang-btn" aria-haspopup="true" aria-label="Idioma: Español">
+          <img src="/flag-ar.svg" alt="" width="24" height="18"><span class="code">ES</span>
+        </button>
+        <div class="lang-menu"><ul id="lang-list"></ul></div>
+      </div>
     </nav>
   </header>
 
   <main>
-    <nav class="crumbs"><a href="/">Inicio</a><span class="sep">›</span><a href="/santuario">Santuario</a><span class="sep">›</span><span>Forja Abismal: Ludra</span></nav>
+    <nav class="crumbs"><a href="/"><span data-i18n="nav.home">Inicio</span></a><span class="sep">›</span><a href="/santuario"><span data-i18n="sec.sanctuary">Santuario</span></a><span class="sep">›</span><span data-i18n="sec.ludra">Forja Abismal: Ludra</span></nav>
     <section class="page-head">
-      <div class="kicker">Santuario</div>
-      <h1>Forja Abismal: Ludra</h1>
-      <p>Elegí la mecánica que querés practicar.</p>
+      <div class="kicker"><span data-i18n="sec.sanctuary">Santuario</span></div>
+      <h1 data-i18n="sec.ludra">Forja Abismal: Ludra</h1>
+      <p data-i18n="page.ludra">Elegí la mecánica que querés practicar.</p>
     </section>
     <div class="grid">
         <a class="card" href="/ludra-draupnir">
-          <span class="kicker">Forja Abismal: Ludra</span>
-          <h3>Mecánica Draupnir</h3>
-          <p>Practicá la mecánica de Draupnir paso a paso.</p>
-          <span class="badge soon">En desarrollo</span>
+          <span class="kicker"><span data-i18n="sec.ludra">Forja Abismal: Ludra</span></span>
+          <h3 data-i18n="mech.title" data-i18n-args='{"name": "Draupnir"}'>Mecánica Draupnir</h3>
+          <p data-i18n="mech.card" data-i18n-args='{"name": "Draupnir"}'>Practicá la mecánica de Draupnir paso a paso.</p>
+          <span data-i18n="badge.dev" class="badge soon">En desarrollo</span>
         </a>
         <a class="card" href="/ludra-urugugu">
-          <span class="kicker">Forja Abismal: Ludra</span>
-          <h3>Mecánica Urugugu</h3>
-          <p>Practicá la mecánica de Urugugu paso a paso.</p>
-          <span class="badge soon">En desarrollo</span>
+          <span class="kicker"><span data-i18n="sec.ludra">Forja Abismal: Ludra</span></span>
+          <h3 data-i18n="mech.title" data-i18n-args='{"name": "Urugugu"}'>Mecánica Urugugu</h3>
+          <p data-i18n="mech.card" data-i18n-args='{"name": "Urugugu"}'>Practicá la mecánica de Urugugu paso a paso.</p>
+          <span data-i18n="badge.dev" class="badge soon">En desarrollo</span>
         </a>
         <a class="card" href="/ludra-zikel">
-          <span class="kicker">Forja Abismal: Ludra</span>
-          <h3>Mecánica Zikel</h3>
-          <p>Practicá la mecánica de Zikel paso a paso.</p>
-          <span class="badge soon">En desarrollo</span>
+          <span class="kicker"><span data-i18n="sec.ludra">Forja Abismal: Ludra</span></span>
+          <h3 data-i18n="mech.title" data-i18n-args='{"name": "Zikel"}'>Mecánica Zikel</h3>
+          <p data-i18n="mech.card" data-i18n-args='{"name": "Zikel"}'>Practicá la mecánica de Zikel paso a paso.</p>
+          <span data-i18n="badge.dev" class="badge soon">En desarrollo</span>
         </a>
         <a class="card" href="/ludra-bingo">
-          <span class="kicker">Forja Abismal: Ludra</span>
-          <h3>Mecánica Bingo</h3>
-          <p>Practicá la mecánica de Bingo paso a paso.</p>
-          <span class="badge soon">En desarrollo</span>
+          <span class="kicker"><span data-i18n="sec.ludra">Forja Abismal: Ludra</span></span>
+          <h3 data-i18n="mech.title" data-i18n-args='{"name": "Bingo"}'>Mecánica Bingo</h3>
+          <p data-i18n="mech.card" data-i18n-args='{"name": "Bingo"}'>Practicá la mecánica de Bingo paso a paso.</p>
+          <span data-i18n="badge.dev" class="badge soon">En desarrollo</span>
         </a>
         <a class="card" href="/ludra-deus">
-          <span class="kicker">Forja Abismal: Ludra</span>
-          <h3>Mecánica Deus</h3>
-          <p>Practicá la mecánica de Deus paso a paso.</p>
-          <span class="badge soon">En desarrollo</span>
+          <span class="kicker"><span data-i18n="sec.ludra">Forja Abismal: Ludra</span></span>
+          <h3 data-i18n="mech.title" data-i18n-args='{"name": "Deus"}'>Mecánica Deus</h3>
+          <p data-i18n="mech.card" data-i18n-args='{"name": "Deus"}'>Practicá la mecánica de Deus paso a paso.</p>
+          <span data-i18n="badge.dev" class="badge soon">En desarrollo</span>
         </a>
         <a class="card" href="/ludra-orbes">
-          <span class="kicker">Forja Abismal: Ludra</span>
-          <h3>Mecánica Orbes</h3>
-          <p>Practicá la mecánica de Orbes paso a paso.</p>
-          <span class="badge soon">En desarrollo</span>
+          <span class="kicker"><span data-i18n="sec.ludra">Forja Abismal: Ludra</span></span>
+          <h3 data-i18n="mech.title" data-i18n-args='{"name": "@name.orbes"}'>Mecánica Orbes</h3>
+          <p data-i18n="mech.card" data-i18n-args='{"name": "@name.orbes"}'>Practicá la mecánica de Orbes paso a paso.</p>
+          <span data-i18n="badge.dev" class="badge soon">En desarrollo</span>
         </a>
         <a class="card" href="/ludra-completa">
-          <span class="kicker">Forja Abismal: Ludra</span>
-          <h3>Mecánica Completa</h3>
-          <p>Practicá la secuencia completa del santuario, de principio a fin.</p>
-          <span class="badge soon">En desarrollo</span>
+          <span class="kicker"><span data-i18n="sec.ludra">Forja Abismal: Ludra</span></span>
+          <h3 data-i18n="mech.full">Mecánica Completa</h3>
+          <p data-i18n="mech.full_card">Practicá la secuencia completa del santuario, de principio a fin.</p>
+          <span data-i18n="badge.dev" class="badge soon">En desarrollo</span>
         </a>
     </div>
 
   </main>
 
   <footer>
-    Simuladores de AION 2 · Proyecto gratuito de la comunidad hecho por Zinckon · La Academia Shugo.<br>
-    AION 2 es marca de NCSOFT; este sitio no está afiliado oficialmente.
+    <span data-i18n="footer.l1">Simuladores de AION 2 · Proyecto gratuito de la comunidad hecho por Zinckon · La Academia Shugo.</span><br>
+    <span data-i18n="footer.l2">AION 2 es marca de NCSOFT; este sitio no está afiliado oficialmente.</span>
   </footer>
 </body>
 </html>
