@@ -14,7 +14,7 @@ Web: https://ludra-zinckon.pages.dev
     - `ludra-draupnir.html`, `ludra-urugugu.html`, `ludra-zikel.html`, `ludra-bingo.html`, `ludra-deus.html`, `ludra-orbes.html`, `ludra-completa.html`
   - `purificatorio.html` → `/purificatorio` Purificatorio de Erosión (en desarrollo)
 - `style.css`: estilos compartidos
-- `shugo.webp`: imagen del Shugo de la portada
+- `academia-shugo.webp`: imagen de La Academia Shugo de la portada
 - `zikel.html`, `urugugu.html`: redirigen a las direcciones nuevas
 
 ## Agregar un simulador
