@@ -21,7 +21,7 @@ Web: https://ludra-zinckon.pages.dev
 ## Agregar un simulador
 
 1. Subí el HTML del simulador como `sim-<jefe>.html`.
-2. En `build.py`, agregalo a `SIMS` (ej. `"urugugu": "/sim-urugugu.html"`) y regenerá las páginas.
+2. En `build.py`, agregalo a `SIMS` (ej. `"urugugu": "sim-urugugu.html"`) y regenerá las páginas. Cada vez que actualices un simulador, regenerá las páginas: la dirección lleva una huella del archivo para que nadie vea una versión vieja guardada.
    La página de la mecánica lo muestra embebido, con pantalla completa, y la tarjeta pasa a "Jugar →".
 3. El idioma elegido en la web se pasa al simulador (clave `zk2_lang` en localStorage).
 Cada cambio que se sube a GitHub se publica solo en Cloudflare Pages.
