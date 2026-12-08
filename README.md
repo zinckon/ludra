@@ -15,13 +15,17 @@ Web: https://ludra-zinckon.pages.dev
   - `purificatorio.html` → `/purificatorio` Purificatorio de Erosión (en desarrollo)
 - `style.css`: estilos compartidos
 - `academia-shugo.webp`: imagen de La Academia Shugo de la portada
+- `sim-zikel.html`: simulador de Zikel (se muestra dentro de `/ludra-zikel`)
 - `zikel.html`, `urugugu.html`: redirigen a las direcciones nuevas
 
 ## Agregar un simulador
 
-En la página de la mecánica, reemplazá la sección `<section class="sim-stage" id="sim">` por el juego.
+1. Subí el HTML del simulador como `sim-<jefe>.html`.
+2. En `build.py`, agregalo a `SIMS` (ej. `"urugugu": "/sim-urugugu.html"`) y regenerá las páginas.
+   La página de la mecánica lo muestra embebido, con pantalla completa, y la tarjeta pasa a "Jugar →".
+3. El idioma elegido en la web se pasa al simulador (clave `zk2_lang` en localStorage).
 Cada cambio que se sube a GitHub se publica solo en Cloudflare Pages.
 
 ## Idiomas
 
-La web está en 8 idiomas (ES, PR, EN, FR, IT, KR, CH, TW). Los textos están en `i18n.js`: cada elemento traducible tiene `data-i18n="clave"`, y cada clave existe en los 8 idiomas. Al entrar por primera vez se usa el idioma del navegador; la elección del visitante queda guardada. Las banderas (`flag-*.svg`) son del proyecto flag-icons (licencia MIT).
+La web está en 8 idiomas (ES, PT, EN, FR, IT, KR, ZH, TW). Los textos están en `i18n.js`: cada elemento traducible tiene `data-i18n="clave"`, y cada clave existe en los 8 idiomas. Al entrar por primera vez se usa el idioma del navegador; la elección del visitante queda guardada. Las banderas (`flag-*.svg`) son del proyecto flag-icons (licencia MIT).

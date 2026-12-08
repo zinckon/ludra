@@ -309,3 +309,15 @@ footer {
   .nav > a.hide-sm { display: none; }
   .dropdown-menu { right: -60px; }
 }
+
+/* Simulador embebido */
+main:has(.sim-embed) { max-width: 1400px; }
+.sim-embed { margin-bottom: 48px; }
+.sim-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+.sim-tools .hint { color: var(--muted); font-size: 0.9rem; margin-right: auto; }
+.sim-tools .btn { padding: 7px 14px; font-size: 0.85rem; background: none; cursor: pointer; font-family: inherit; }
+.sim-embed iframe {
+  display: block; width: 100%; height: calc(100vh - 170px); min-height: 560px;
+  border: 1px solid var(--line); border-radius: 14px; background: #0c0a1c;
+}
+.sim-embed iframe:focus { outline: 2px solid var(--gold); outline-offset: 2px; }

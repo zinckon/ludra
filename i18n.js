@@ -4,17 +4,18 @@
 (function () {
   var LANGS = [
     { code: "es", label: "ES", flag: "ar", html: "es", name: "Español" },
-    { code: "pt", label: "PR", flag: "br", html: "pt-BR", name: "Português" },
+    { code: "pt", label: "PT", flag: "br", html: "pt-BR", name: "Português" },
     { code: "en", label: "EN", flag: "us", html: "en", name: "English" },
     { code: "fr", label: "FR", flag: "fr", html: "fr", name: "Français" },
     { code: "it", label: "IT", flag: "it", html: "it", name: "Italiano" },
     { code: "ko", label: "KR", flag: "kr", html: "ko", name: "한국어" },
-    { code: "zh", label: "CH", flag: "cn", html: "zh-CN", name: "简体中文" },
+    { code: "zh", label: "ZH", flag: "cn", html: "zh-CN", name: "简体中文" },
     { code: "tw", label: "TW", flag: "tw", html: "zh-TW", name: "繁體中文" }
   ];
 
   var T = {
     es: {
+      "badge.play": "Jugar →", "nav.ready": "Disponible", "sim.focus": "Hacé clic en el simulador para usar el teclado.", "sim.full": "Pantalla completa", "sim.open": "Abrir en pestaña nueva",
       "lang.label": "Idioma",
       "nav.home": "Inicio", "nav.sims": "Simuladores", "nav.creator": "Creador", "nav.soon": "pronto",
       "sec.expedition": "Expedición", "sec.dungeons": "Mazmorras diarias", "sec.sanctuary": "Santuario",
@@ -47,6 +48,7 @@
       "stage.title": "Simulador en desarrollo", "stage.text": "Muy pronto vas a poder practicar acá."
     },
     pt: {
+      "badge.play": "Jogar →", "nav.ready": "Disponível", "sim.focus": "Clique no simulador para usar o teclado.", "sim.full": "Tela cheia", "sim.open": "Abrir em nova aba",
       "lang.label": "Idioma",
       "nav.home": "Início", "nav.sims": "Simuladores", "nav.creator": "Criador", "nav.soon": "em breve",
       "sec.expedition": "Expedição", "sec.dungeons": "Masmorras diárias", "sec.sanctuary": "Santuário",
@@ -79,6 +81,7 @@
       "stage.title": "Simulador em desenvolvimento", "stage.text": "Em breve você poderá praticar aqui."
     },
     en: {
+      "badge.play": "Play →", "nav.ready": "Available", "sim.focus": "Click the simulator to use the keyboard.", "sim.full": "Fullscreen", "sim.open": "Open in new tab",
       "lang.label": "Language",
       "nav.home": "Home", "nav.sims": "Simulators", "nav.creator": "Creator", "nav.soon": "soon",
       "sec.expedition": "Expedition", "sec.dungeons": "Daily Dungeons", "sec.sanctuary": "Sanctuary",
@@ -111,6 +114,7 @@
       "stage.title": "Simulator in development", "stage.text": "Coming soon: you'll be able to practice here."
     },
     fr: {
+      "badge.play": "Jouer →", "nav.ready": "Disponible", "sim.focus": "Clique sur le simulateur pour utiliser le clavier.", "sim.full": "Plein écran", "sim.open": "Ouvrir dans un nouvel onglet",
       "lang.label": "Langue",
       "nav.home": "Accueil", "nav.sims": "Simulateurs", "nav.creator": "Créateur", "nav.soon": "bientôt",
       "sec.expedition": "Expédition", "sec.dungeons": "Donjons quotidiens", "sec.sanctuary": "Sanctuaire",
@@ -143,6 +147,7 @@
       "stage.title": "Simulateur en développement", "stage.text": "Bientôt, vous pourrez vous entraîner ici."
     },
     it: {
+      "badge.play": "Gioca →", "nav.ready": "Disponibile", "sim.focus": "Fai clic sul simulatore per usare la tastiera.", "sim.full": "Schermo intero", "sim.open": "Apri in una nuova scheda",
       "lang.label": "Lingua",
       "nav.home": "Home", "nav.sims": "Simulatori", "nav.creator": "Creatore", "nav.soon": "presto",
       "sec.expedition": "Spedizione", "sec.dungeons": "Dungeon giornalieri", "sec.sanctuary": "Santuario",
@@ -175,6 +180,7 @@
       "stage.title": "Simulatore in sviluppo", "stage.text": "Presto potrai allenarti qui."
     },
     ko: {
+      "badge.play": "플레이 →", "nav.ready": "이용 가능", "sim.focus": "키보드를 사용하려면 시뮬레이터를 클릭하세요.", "sim.full": "전체 화면", "sim.open": "새 탭에서 열기",
       "lang.label": "언어",
       "nav.home": "홈", "nav.sims": "시뮬레이터", "nav.creator": "제작자", "nav.soon": "예정",
       "sec.expedition": "원정", "sec.dungeons": "일일 던전", "sec.sanctuary": "성역",
@@ -207,6 +213,7 @@
       "stage.title": "시뮬레이터 개발 중", "stage.text": "곧 여기에서 연습할 수 있습니다."
     },
     zh: {
+      "badge.play": "开始 →", "nav.ready": "可用", "sim.focus": "点击模拟器即可使用键盘。", "sim.full": "全屏", "sim.open": "在新标签页打开",
       "lang.label": "语言",
       "nav.home": "首页", "nav.sims": "模拟器", "nav.creator": "创作者", "nav.soon": "即将推出",
       "sec.expedition": "远征", "sec.dungeons": "每日副本", "sec.sanctuary": "圣域",
@@ -239,6 +246,7 @@
       "stage.title": "模拟器开发中", "stage.text": "很快就可以在这里练习了。"
     },
     tw: {
+      "badge.play": "開始 →", "nav.ready": "可用", "sim.focus": "點擊模擬器即可使用鍵盤。", "sim.full": "全螢幕", "sim.open": "在新分頁開啟",
       "lang.label": "語言",
       "nav.home": "首頁", "nav.sims": "模擬器", "nav.creator": "創作者", "nav.soon": "即將推出",
       "sec.expedition": "遠征", "sec.dungeons": "每日副本", "sec.sanctuary": "聖域",
@@ -326,6 +334,14 @@
     document.querySelectorAll(".lang-menu button").forEach(function (b) {
       b.classList.toggle("active", b.getAttribute("data-lang") === lang);
     });
+
+    // los simuladores leen su idioma de aquí (mismo sitio)
+    try { localStorage.setItem("zk2_lang", JSON.stringify(lang)); } catch (e) {}
+    document.querySelectorAll("iframe[data-sim]").forEach(function (f) {
+      var src = f.getAttribute("data-sim");
+      if (f.getAttribute("src") !== src) f.setAttribute("src", src);
+      else if (f.contentWindow) f.contentWindow.location.reload();
+    });
   }
 
   function buildMenu() {
@@ -361,6 +377,13 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("[data-fullscreen]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var f = document.getElementById(b.getAttribute("data-fullscreen"));
+        if (f && f.requestFullscreen) f.requestFullscreen();
+        if (f) f.focus();
+      });
+    });
     buildMenu();
     apply(detect());
   });
