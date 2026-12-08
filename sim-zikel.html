@@ -35,6 +35,9 @@ button,select,input{font:inherit;color:inherit}
 .go:focus-visible,.bar select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .stat{font-size:13px;color:var(--dim);white-space:nowrap}.stat b{color:var(--gold)}
 .bar .off{opacity:.45}
+.keybtn{min-width:44px;min-height:32px;padding:4px 10px;border-radius:8px;border:1px solid #5b4aa8;background:#221c47;color:var(--gold);font-weight:800;cursor:pointer}
+.keybtn.wait{border-color:var(--gold);color:var(--ink);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.55}}
 .langs{margin-left:auto;position:relative}
 .lang-btn,.lang-menu button{display:flex;align-items:center;gap:7px;min-height:36px;padding:4px 10px 4px 6px;border-radius:9px;border:1px solid var(--line);background:#1c1740;color:var(--ink);font-weight:800;font-size:12.5px;cursor:pointer;transition:border-color .15s,background .15s}
 .lang-btn{border-color:#5b4aa8}.lang-btn:hover,.lang-btn[aria-expanded=true]{border-color:var(--gold)}
@@ -54,11 +57,13 @@ button,select,input{font:inherit;color:inherit}
   <label><span data-i="mode">Modo</span> <select class="big" id="mode"><option value="0" data-i="m0">Fácil</option><option value="1" selected data-i="m1">Normal</option><option value="2" data-i="m2">Difícil</option></select></label>
   <label><span data-i="zikel">Zikel</span> <select class="big" id="phase"><option value="1" data-i="phase" data-n="1">Fase 1</option><option value="2" data-i="phase" data-n="2">Fase 2</option></select></label>
   <label id="orbL"><span data-i="orb">Tu orbe</span> <select id="orb"><option value="1" data-i="orbR">Rojo (derecha)</option><option value="-1" data-i="orbB">Azul (izquierda)</option></select></label>
+  <label><span data-i="pov">Vista</span> <select class="big" id="pov"><option value="3" data-i="pov3" selected>3ra persona</option><option value="top" data-i="povT">Desde arriba</option></select></label>
   <label><span data-i="mates">Compañeros</span> <select id="bots"></select></label>
   <label><span data-i="pugs">PUGs</span> <select id="pugs"></select></label>
-  <label><span data-i="speed">Velocidad</span> <input type="range" id="gspeed" min="0.5" max="1.5" step="0.05" value="1"><span id="gsv">1.00x</span></label>
+  <label><span data-i="speed">Velocidad</span> <input type="range" id="gspeed" min="0.5" max="3" step="0.05" value="1"><span id="gsv">1.00x</span></label>
   <label><span data-i="move">Movimiento</span> <input type="range" id="mspeed" min="70" max="130" step="5" value="100"><span id="msv">100%</span></label>
   <label><span data-i="ping">Ping</span> <select id="ping"><option>0</option><option>50</option><option>100</option><option>150</option><option>200</option></select> ms</label>
+  <label><span data-i="pkey">Tecla de pausa</span> <button type="button" class="keybtn" id="pkeyBtn">P</button></label>
   <label><input type="checkbox" id="loop"> <span data-i="loop">Bucle</span></label>
   <span class="stat"><span data-i="streak">Seguidas</span>: <b id="streak">0</b> · <span data-i="best">Récord</span>: <b id="best">0</b></span>
   <div class="langs" id="langs"><button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false"></button><div class="lang-menu" id="langMenu" role="menu"></div></div>
@@ -110,7 +115,7 @@ button,select,input{font:inherit;color:inherit}
     <a class="yt" href="https://www.youtube.com/@zinckon2488" target="_blank" rel="noopener" title="Zinckon en YouTube"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.3v7.4l6-3.7z" fill="currentColor"/></svg></span><span class="tx"><b data-i="yt_b">Guías y videos</b><small>YouTube</small></span></a>
     <a class="pp" href="https://www.paypal.com/donate/?hosted_button_id=66KSKZ3Y7M7Y8" target="_blank" rel="noopener" title="Donar con PayPal"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg></span><span class="tx"><b data-i="pp_b">Apoyá el proyecto</b><small data-i="pp_s">Donar con PayPal</small></span></a>
   </nav>
-  <div class="help" data-i="help">WASD / flechas: moverse · Shift: esquivar · V: cambiar vista · Rueda: zoom · Enter: iniciar o reintentar</div>
+  <div class="help" id="helpTxt">WASD / flechas: moverse · Shift: esquivar · V: cambiar vista · Rueda: zoom · Enter: iniciar o reintentar</div>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -133,49 +138,49 @@ ko:['탱커','치유성','수호성','궁성','마도성','살성','호법성','
 zh:['坦克','治愈星','守护星','弓星','魔道星','杀星','护法星','剑星','精灵星'],
 tw:['坦克','治癒星','守護星','弓星','魔道星','殺星','護法星','劍星','精靈星']};
 const TX={
-es:{gl_h:'Se trabó el gráfico',gl_p:'El navegador se quedó sin memoria de video. Recargá la página (F5) para seguir practicando.',lang:'Idioma',title:'Práctica de Zikel',sub:'La Academia Shugo · Santuario de Ludra',start:'Iniciar (Enter)',mode:'Modo',m0:'Fácil',m1:'Normal',m2:'Difícil',zikel:'Zikel',phase:'Fase',orb:'Tu orbe',orbR:'Rojo (derecha)',orbB:'Azul (izquierda)',mates:'Compañeros',pugs:'PUGs',speed:'Velocidad',move:'Movimiento',ping:'Ping',loop:'Bucle',streak:'Seguidas',best:'Récord',group:'Grupo',you:'Vos',dodges:'Esquives',cmp:'NSEO',
+es:{pkey:'Tecla de pausa',pwait:'Apretá una tecla…',ptaken:'{k} ya se usa en el juego',paused:'Pausa',presume:'Apretá {k} para seguir.',phint:'Usala para frenar y explicar cada mecánica.',jumpk:'Espacio: saltar',pov:'Vista',pov1:'1ra persona',pov3:'3ra persona',povT:'Desde arriba',cam:'Arrastrá el mouse o Q/E: girar la cámara',gl_h:'Se trabó el gráfico',gl_p:'El navegador se quedó sin memoria de video. Recargá la página (F5) para seguir practicando.',lang:'Idioma',title:'Práctica de Zikel',sub:'La Academia Shugo · Santuario de Ludra',start:'Iniciar (Enter)',mode:'Modo',m0:'Fácil',m1:'Normal',m2:'Difícil',zikel:'Zikel',phase:'Fase',orb:'Tu orbe',orbR:'Rojo (derecha)',orbB:'Azul (izquierda)',mates:'Compañeros',pugs:'PUGs',speed:'Velocidad',move:'Movimiento',ping:'Ping',loop:'Bucle',streak:'Seguidas',best:'Récord',group:'Grupo',you:'Vos',dodges:'Esquives',cmp:'NSEO',
 help:'WASD / flechas: moverse · Shift: esquivar · V: cambiar vista · Rueda: zoom · Enter: iniciar o reintentar',tw_b:'En vivo',yt_b:'Guías y videos',pp_b:'Apoyá el proyecto',pp_s:'Donar con PayPal',soc:'Seguinos y apoyá el proyecto',
 i1:'Aparece una <o>línea naranja</o>: <b>no la pises</b>. Cuando termina, caen truenos y matan a quien esté adentro.',i2:'Apenas caen los truenos, <b>pisá la línea</b>: el resto del piso detona y mata a quien quede afuera.',i3:'Después de cada línea, un <v>muro de láseres</v> barre la sala: parate en un hueco entre rayos.',i4:'Cae un <o>círculo naranja</o> bajo tus pies: salí antes de que se llene (o esquivá justo a tiempo con Shift).',i5:'Cada uno tiene un <b>orbe</b>: los <r>rojos a la derecha</r> y los <u>azules a la izquierda</u>. Si tu orbe toca uno del otro color, mueren los dos.',order:'Son 4 líneas, siempre en el mismo orden: horizontal, diagonal, vertical y la otra diagonal.',press:'Apretá Enter o “Iniciar” para empezar.',
 c_ready:'Listo para practicar',c_fly:'Ludra levanta vuelo… preparate para la primera línea',c_or:'Línea {n} en naranja: ¡no la pises!',c_step:'¡Pisá la línea {n}! El piso detona',c_circ:'Círculo naranja: salí de tu círculo',c_las:'Muro láser {n}: parate en un hueco',c_next:'Viene la línea {n}',c_end:'Terminando…',
 d_th:'Te agarraron los truenos de la línea {n}: estabas encima mientras estaba naranja. Esperá al costado y entrá cuando caen los truenos.',d_bl:'Detonación del piso: tenías que estar parado sobre la línea {n} cuando explotó el resto de la sala.',d_ci:'Círculo naranja: te quedaste adentro cuando se llenó. Salí apenas pasa la detonación, o esquivá con Shift justo antes de que se llene.',d_la:'Te tocó el muro láser {n}. Parate en un hueco entre dos rayos antes de que llegue la fila.',d_orb:'Choque de orbes: tu orbe {c} tocó el de {who}. Rojos a la derecha, azules a la izquierda, y nunca a menos de 3 m del otro color.',red:'rojo',blue:'azul',
 dead:'¡Caíste!',win:'¡Zikel superado!',win_p:'Modo {m}, fase {f}. Sobrevivieron {a} de {t}.',again:'Enter para jugar de nuevo',retry:'Enter para reintentar',loopn:' · el bucle reinicia solo'},
-pt:{gl_h:'O gráfico travou',gl_p:'O navegador ficou sem memória de vídeo. Recarregue a página (F5) para continuar treinando.',lang:'Idioma',title:'Treino de Zikel',sub:'La Academia Shugo · Santuário de Ludra',start:'Iniciar (Enter)',mode:'Modo',m0:'Fácil',m1:'Normal',m2:'Difícil',zikel:'Zikel',phase:'Fase',orb:'Seu orbe',orbR:'Vermelho (direita)',orbB:'Azul (esquerda)',mates:'Aliados',pugs:'PUGs',speed:'Velocidade',move:'Movimento',ping:'Ping',loop:'Repetir',streak:'Seguidas',best:'Recorde',group:'Grupo',you:'Você',dodges:'Esquivas',cmp:'NSLO',
+pt:{pkey:'Tecla de pausa',pwait:'Aperte uma tecla…',ptaken:'{k} já é usada no jogo',paused:'Pausa',presume:'Aperte {k} para continuar.',phint:'Use para parar e explicar cada mecânica.',jumpk:'Espaço: pular',pov:'Visão',pov1:'1ª pessoa',pov3:'3ª pessoa',povT:'Visão de cima',cam:'Arraste o mouse ou Q/E: girar a câmera',gl_h:'O gráfico travou',gl_p:'O navegador ficou sem memória de vídeo. Recarregue a página (F5) para continuar treinando.',lang:'Idioma',title:'Treino de Zikel',sub:'La Academia Shugo · Santuário de Ludra',start:'Iniciar (Enter)',mode:'Modo',m0:'Fácil',m1:'Normal',m2:'Difícil',zikel:'Zikel',phase:'Fase',orb:'Seu orbe',orbR:'Vermelho (direita)',orbB:'Azul (esquerda)',mates:'Aliados',pugs:'PUGs',speed:'Velocidade',move:'Movimento',ping:'Ping',loop:'Repetir',streak:'Seguidas',best:'Recorde',group:'Grupo',you:'Você',dodges:'Esquivas',cmp:'NSLO',
 help:'WASD / setas: mover · Shift: esquivar · V: mudar visão · Roda: zoom · Enter: iniciar ou tentar de novo',tw_b:'Ao vivo',yt_b:'Guias e vídeos',pp_b:'Apoie o projeto',pp_s:'Doar com PayPal',soc:'Siga e apoie o projeto',
 i1:'Aparece uma <o>linha laranja</o>: <b>não pise nela</b>. Quando ela termina, caem raios que matam quem estiver dentro.',i2:'Assim que os raios caírem, <b>pise na linha</b>: o resto do chão detona e mata quem ficar fora.',i3:'Depois de cada linha, um <v>muro de lasers</v> varre a sala: fique em um vão entre os raios.',i4:'Cai um <o>círculo laranja</o> sob seus pés: saia antes que ele encha (ou esquive no momento certo com Shift).',i5:'Cada um tem um <b>orbe</b>: os <r>vermelhos à direita</r> e os <u>azuis à esquerda</u>. Se o seu orbe tocar um da outra cor, os dois morrem.',order:'São 4 linhas, sempre na mesma ordem: horizontal, diagonal, vertical e a outra diagonal.',press:'Aperte Enter ou “Iniciar” para começar.',
 c_ready:'Pronto para treinar',c_fly:'Ludra levanta voo… prepare-se para a primeira linha',c_or:'Linha {n} laranja: não pise!',c_step:'Pise na linha {n}! O chão vai detonar',c_circ:'Círculo laranja: saia do seu círculo',c_las:'Muro de lasers {n}: fique em um vão',c_next:'Vem aí a linha {n}',c_end:'Finalizando…',
 d_th:'Os raios da linha {n} te pegaram: você estava em cima enquanto ela estava laranja. Espere ao lado e entre quando os raios caírem.',d_bl:'Detonação do chão: você precisava estar sobre a linha {n} quando o resto da sala explodiu.',d_ci:'Círculo laranja: você ficou dentro quando ele encheu. Saia logo após a detonação, ou esquive com Shift pouco antes de encher.',d_la:'O muro de lasers {n} te acertou. Fique em um vão entre dois raios antes que a fileira chegue.',d_orb:'Choque de orbes: seu orbe {c} tocou o de {who}. Vermelhos à direita, azuis à esquerda, e nunca a menos de 3 m da outra cor.',red:'vermelho',blue:'azul',
 dead:'Você caiu!',win:'Zikel superado!',win_p:'Modo {m}, fase {f}. Sobreviveram {a} de {t}.',again:'Enter para jogar de novo',retry:'Enter para tentar de novo',loopn:' · a repetição reinicia sozinha'},
-en:{gl_h:'Graphics stopped',gl_p:'Your browser ran out of video memory. Reload the page (F5) to keep practicing.',lang:'Language',title:'Zikel Practice',sub:'La Academia Shugo · Ludra Sanctuary',start:'Start (Enter)',mode:'Mode',m0:'Easy',m1:'Normal',m2:'Hard',zikel:'Zikel',phase:'Phase',orb:'Your orb',orbR:'Red (right)',orbB:'Blue (left)',mates:'Party bots',pugs:'PUGs',speed:'Speed',move:'Move speed',ping:'Ping',loop:'Loop',streak:'Streak',best:'Best',group:'Party',you:'You',dodges:'Dodges',cmp:'NSEW',
+en:{pkey:'Pause key',pwait:'Press a key…',ptaken:'{k} is already used in the game',paused:'Paused',presume:'Press {k} to resume.',phint:'Use it to stop and explain each mechanic.',jumpk:'Space: jump',pov:'View',pov1:'First person',pov3:'Third person',povT:'Top-down',cam:'Drag the mouse or Q/E: turn the camera',gl_h:'Graphics stopped',gl_p:'Your browser ran out of video memory. Reload the page (F5) to keep practicing.',lang:'Language',title:'Zikel Practice',sub:'La Academia Shugo · Ludra Sanctuary',start:'Start (Enter)',mode:'Mode',m0:'Easy',m1:'Normal',m2:'Hard',zikel:'Zikel',phase:'Phase',orb:'Your orb',orbR:'Red (right)',orbB:'Blue (left)',mates:'Party bots',pugs:'PUGs',speed:'Speed',move:'Move speed',ping:'Ping',loop:'Loop',streak:'Streak',best:'Best',group:'Party',you:'You',dodges:'Dodges',cmp:'NSEW',
 help:'WASD / arrows: move · Shift: dodge · V: switch view · Wheel: zoom · Enter: start or retry',tw_b:'Live',yt_b:'Guides & videos',pp_b:'Support the project',pp_s:'Donate with PayPal',soc:'Follow and support the project',
 i1:'An <o>orange line</o> appears: <b>don’t step on it</b>. When it ends, lightning strikes and kills anyone inside.',i2:'As soon as the lightning hits, <b>step onto the line</b>: the rest of the floor detonates and kills anyone outside it.',i3:'After each line, a <v>laser wall</v> sweeps the room: stand in a gap between beams.',i4:'An <o>orange circle</o> drops under your feet: get out before it fills (or dodge right on time with Shift).',i5:'Everyone has an <b>orb</b>: <r>reds on the right</r> and <u>blues on the left</u>. If your orb touches one of the other color, both of you die.',order:'There are 4 lines, always in the same order: horizontal, diagonal, vertical and the other diagonal.',press:'Press Enter or “Start” to begin.',
 c_ready:'Ready to practice',c_fly:'Ludra takes flight… get ready for the first line',c_or:'Line {n} is orange: stay off it!',c_step:'Step onto line {n}! The floor detonates',c_circ:'Orange circle: get out of yours',c_las:'Laser wall {n}: stand in a gap',c_next:'Line {n} incoming',c_end:'Finishing…',
 d_th:'Line {n}’s lightning got you: you were on it while it was orange. Wait beside it and step in when the lightning hits.',d_bl:'Floor detonation: you had to be standing on line {n} when the rest of the room exploded.',d_ci:'Orange circle: you were still inside when it filled. Leave right after the detonation, or dodge with Shift just before it fills.',d_la:'Laser wall {n} hit you. Stand in a gap between two beams before the row reaches you.',d_orb:'Orb clash: your {c} orb touched {who}’s. Reds on the right, blues on the left, and never within 3 m of the other color.',red:'red',blue:'blue',
 dead:'You died!',win:'Zikel cleared!',win_p:'{m} mode, phase {f}. {a} of {t} survived.',again:'Enter to play again',retry:'Enter to retry',loopn:' · loop restarts automatically'},
-fr:{gl_h:'L’affichage s’est bloqué',gl_p:'Le navigateur n’a plus de mémoire vidéo. Recharge la page (F5) pour continuer à t’entraîner.',lang:'Langue',title:'Entraînement Zikel',sub:'La Academia Shugo · Sanctuaire de Ludra',start:'Lancer (Entrée)',mode:'Mode',m0:'Facile',m1:'Normal',m2:'Difficile',zikel:'Zikel',phase:'Phase',orb:'Ton orbe',orbR:'Rouge (droite)',orbB:'Bleu (gauche)',mates:'Coéquipiers',pugs:'PUGs',speed:'Vitesse',move:'Déplacement',ping:'Ping',loop:'Boucle',streak:'Série',best:'Record',group:'Groupe',you:'Toi',dodges:'Esquives',cmp:'NSEO',
+fr:{pkey:'Touche pause',pwait:'Appuie sur une touche…',ptaken:'{k} est déjà utilisée dans le jeu',paused:'Pause',presume:'Appuie sur {k} pour reprendre.',phint:'Utilise-la pour t’arrêter et expliquer chaque mécanique.',jumpk:'Espace : sauter',pov:'Vue',pov1:'1re personne',pov3:'3e personne',povT:'Vue du dessus',cam:'Glisse la souris ou A/E (AZERTY) : tourner la caméra',gl_h:'L’affichage s’est bloqué',gl_p:'Le navigateur n’a plus de mémoire vidéo. Recharge la page (F5) pour continuer à t’entraîner.',lang:'Langue',title:'Entraînement Zikel',sub:'La Academia Shugo · Sanctuaire de Ludra',start:'Lancer (Entrée)',mode:'Mode',m0:'Facile',m1:'Normal',m2:'Difficile',zikel:'Zikel',phase:'Phase',orb:'Ton orbe',orbR:'Rouge (droite)',orbB:'Bleu (gauche)',mates:'Coéquipiers',pugs:'PUGs',speed:'Vitesse',move:'Déplacement',ping:'Ping',loop:'Boucle',streak:'Série',best:'Record',group:'Groupe',you:'Toi',dodges:'Esquives',cmp:'NSEO',
 help:'ZQSD (AZERTY) / WASD / flèches : se déplacer · Maj : esquiver · V : changer de vue · Molette : zoom · Entrée : lancer ou réessayer',tw_b:'En direct',yt_b:'Guides et vidéos',pp_b:'Soutenir le projet',pp_s:'Faire un don via PayPal',soc:'Suivez et soutenez le projet',
 i1:'Une <o>ligne orange</o> apparaît : <b>ne marche pas dessus</b>. Quand elle se termine, la foudre tombe et tue quiconque est dedans.',i2:'Dès que la foudre tombe, <b>va sur la ligne</b> : le reste du sol explose et tue ceux qui sont dehors.',i3:'Après chaque ligne, un <v>mur de lasers</v> balaie la salle : place-toi dans un espace entre les rayons.',i4:'Un <o>cercle orange</o> tombe sous tes pieds : sors avant qu’il se remplisse (ou esquive au bon moment avec Maj).',i5:'Chacun a un <b>orbe</b> : les <r>rouges à droite</r> et les <u>bleus à gauche</u>. Si ton orbe touche un orbe de l’autre couleur, vous mourez tous les deux.',order:'Il y a 4 lignes, toujours dans le même ordre : horizontale, diagonale, verticale et l’autre diagonale.',press:'Appuie sur Entrée ou « Lancer » pour commencer.',
 c_ready:'Prêt à s’entraîner',c_fly:'Ludra s’envole… prépare-toi pour la première ligne',c_or:'Ligne {n} orange : ne marche pas dessus !',c_step:'Va sur la ligne {n} ! Le sol explose',c_circ:'Cercle orange : sors de ton cercle',c_las:'Mur de lasers {n} : place-toi dans un espace',c_next:'Ligne {n} en approche',c_end:'Fin…',
 d_th:'La foudre de la ligne {n} t’a eu : tu étais dessus pendant qu’elle était orange. Attends à côté et entre quand la foudre tombe.',d_bl:'Explosion du sol : tu devais être sur la ligne {n} quand le reste de la salle a explosé.',d_ci:'Cercle orange : tu étais encore dedans quand il s’est rempli. Sors juste après l’explosion, ou esquive avec Maj juste avant qu’il se remplisse.',d_la:'Le mur de lasers {n} t’a touché. Place-toi dans un espace entre deux rayons avant que la rangée arrive.',d_orb:'Collision d’orbes : ton orbe {c} a touché celui de {who}. Rouges à droite, bleus à gauche, et jamais à moins de 3 m de l’autre couleur.',red:'rouge',blue:'bleu',
 dead:'Tu es tombé !',win:'Zikel vaincu !',win_p:'Mode {m}, phase {f}. {a} sur {t} ont survécu.',again:'Entrée pour rejouer',retry:'Entrée pour réessayer',loopn:' · la boucle relance automatiquement'},
-it:{gl_h:'La grafica si è bloccata',gl_p:'Il browser ha esaurito la memoria video. Ricarica la pagina (F5) per continuare ad allenarti.',lang:'Lingua',title:'Allenamento Zikel',sub:'La Academia Shugo · Santuario di Ludra',start:'Inizia (Invio)',mode:'Modalità',m0:'Facile',m1:'Normale',m2:'Difficile',zikel:'Zikel',phase:'Fase',orb:'Il tuo globo',orbR:'Rosso (destra)',orbB:'Blu (sinistra)',mates:'Compagni',pugs:'PUG',speed:'Velocità',move:'Movimento',ping:'Ping',loop:'Ripeti',streak:'Serie',best:'Record',group:'Gruppo',you:'Tu',dodges:'Schivate',cmp:'NSEO',
+it:{pkey:'Tasto pausa',pwait:'Premi un tasto…',ptaken:'{k} è già usato nel gioco',paused:'Pausa',presume:'Premi {k} per riprendere.',phint:'Usalo per fermarti e spiegare ogni meccanica.',jumpk:'Spazio: saltare',pov:'Visuale',pov1:'Prima persona',pov3:'Terza persona',povT:'Dall’alto',cam:'Trascina il mouse o Q/E: ruota la visuale',gl_h:'La grafica si è bloccata',gl_p:'Il browser ha esaurito la memoria video. Ricarica la pagina (F5) per continuare ad allenarti.',lang:'Lingua',title:'Allenamento Zikel',sub:'La Academia Shugo · Santuario di Ludra',start:'Inizia (Invio)',mode:'Modalità',m0:'Facile',m1:'Normale',m2:'Difficile',zikel:'Zikel',phase:'Fase',orb:'Il tuo globo',orbR:'Rosso (destra)',orbB:'Blu (sinistra)',mates:'Compagni',pugs:'PUG',speed:'Velocità',move:'Movimento',ping:'Ping',loop:'Ripeti',streak:'Serie',best:'Record',group:'Gruppo',you:'Tu',dodges:'Schivate',cmp:'NSEO',
 help:'WASD / frecce: muoversi · Shift: schivare · V: cambia visuale · Rotellina: zoom · Invio: inizia o riprova',tw_b:'In diretta',yt_b:'Guide e video',pp_b:'Sostieni il progetto',pp_s:'Dona con PayPal',soc:'Seguici e sostieni il progetto',
 i1:'Appare una <o>linea arancione</o>: <b>non calpestarla</b>. Quando finisce, cadono fulmini che uccidono chi è dentro.',i2:'Appena cadono i fulmini, <b>entra sulla linea</b>: il resto del pavimento esplode e uccide chi resta fuori.',i3:'Dopo ogni linea, un <v>muro di laser</v> attraversa la sala: mettiti in uno spazio tra i raggi.',i4:'Sotto i tuoi piedi cade un <o>cerchio arancione</o>: esci prima che si riempia (o schiva al momento giusto con Shift).',i5:'Ognuno ha un <b>globo</b>: i <r>rossi a destra</r> e i <u>blu a sinistra</u>. Se il tuo globo tocca uno dell’altro colore, morite entrambi.',order:'Le linee sono 4, sempre nello stesso ordine: orizzontale, diagonale, verticale e l’altra diagonale.',press:'Premi Invio o “Inizia” per cominciare.',
 c_ready:'Pronto ad allenarti',c_fly:'Ludra prende il volo… preparati per la prima linea',c_or:'Linea {n} arancione: non calpestarla!',c_step:'Entra sulla linea {n}! Il pavimento esplode',c_circ:'Cerchio arancione: esci dal tuo cerchio',c_las:'Muro di laser {n}: mettiti in uno spazio',c_next:'Arriva la linea {n}',c_end:'Quasi finito…',
 d_th:'Ti hanno preso i fulmini della linea {n}: eri sopra mentre era arancione. Aspetta di lato ed entra quando cadono i fulmini.',d_bl:'Esplosione del pavimento: dovevi stare sulla linea {n} quando il resto della sala è esploso.',d_ci:'Cerchio arancione: eri ancora dentro quando si è riempito. Esci subito dopo l’esplosione, o schiva con Shift poco prima che si riempia.',d_la:'Ti ha colpito il muro di laser {n}. Mettiti in uno spazio tra due raggi prima che arrivi la fila.',d_orb:'Scontro di globi: il tuo globo {c} ha toccato quello di {who}. Rossi a destra, blu a sinistra, e mai a meno di 3 m dall’altro colore.',red:'rosso',blue:'blu',
 dead:'Sei caduto!',win:'Zikel superato!',win_p:'Modalità {m}, fase {f}. Sono sopravvissuti {a} su {t}.',again:'Invio per giocare ancora',retry:'Invio per riprovare',loopn:' · la ripetizione riparte da sola'},
-ko:{gl_h:'그래픽이 멈췄습니다',gl_p:'브라우저의 그래픽 메모리가 부족합니다. 페이지를 새로고침(F5)하고 계속 연습하세요.',lang:'언어',title:'지켈 연습',sub:'La Academia Shugo · 루드라의 성소',start:'시작 (Enter)',mode:'모드',m0:'쉬움',m1:'보통',m2:'어려움',zikel:'지켈',phase:'페이즈',orb:'내 구슬',orbR:'빨강 (오른쪽)',orbB:'파랑 (왼쪽)',mates:'파티원',pugs:'PUG',speed:'게임 속도',move:'이동 속도',ping:'핑',loop:'반복',streak:'연속',best:'최고',group:'파티',you:'나',dodges:'회피',cmp:'북남동서',
+ko:{pkey:'일시정지 키',pwait:'키를 누르세요…',ptaken:'{k}는 이미 게임에서 사용 중입니다',paused:'일시정지',presume:'{k}를 눌러 계속하세요.',phint:'멈추고 각 기믹을 설명할 때 사용하세요.',jumpk:'스페이스: 점프',pov:'시점',pov1:'1인칭',pov3:'3인칭',povT:'위에서 보기',cam:'마우스 드래그 또는 Q/E: 카메라 회전',gl_h:'그래픽이 멈췄습니다',gl_p:'브라우저의 그래픽 메모리가 부족합니다. 페이지를 새로고침(F5)하고 계속 연습하세요.',lang:'언어',title:'지켈 연습',sub:'La Academia Shugo · 루드라의 성소',start:'시작 (Enter)',mode:'모드',m0:'쉬움',m1:'보통',m2:'어려움',zikel:'지켈',phase:'페이즈',orb:'내 구슬',orbR:'빨강 (오른쪽)',orbB:'파랑 (왼쪽)',mates:'파티원',pugs:'PUG',speed:'게임 속도',move:'이동 속도',ping:'핑',loop:'반복',streak:'연속',best:'최고',group:'파티',you:'나',dodges:'회피',cmp:'북남동서',
 help:'WASD / 방향키: 이동 · Shift: 회피 · V: 시점 변경 · 휠: 확대/축소 · Enter: 시작 또는 재도전',tw_b:'생방송',yt_b:'공략과 영상',pp_b:'프로젝트 후원',pp_s:'PayPal로 후원하기',soc:'팔로우하고 프로젝트를 후원하세요',
 i1:'<o>주황색 선</o>이 나타납니다: <b>밟지 마세요</b>. 끝나면 번개가 떨어져 안에 있는 사람이 죽습니다.',i2:'번개가 떨어지자마자 <b>선 위로 들어가세요</b>: 나머지 바닥이 폭발해서 밖에 있는 사람이 죽습니다.',i3:'선이 끝날 때마다 <v>레이저 벽</v>이 방을 쓸고 지나갑니다: 광선 사이의 빈틈에 서세요.',i4:'발밑에 <o>주황색 원</o>이 떨어집니다: 다 차기 전에 나가세요 (또는 Shift로 타이밍 맞춰 회피).',i5:'모두 <b>구슬</b>을 하나씩 가집니다: <r>빨강은 오른쪽</r>, <u>파랑은 왼쪽</u>. 다른 색 구슬과 닿으면 둘 다 죽습니다.',order:'선은 4개이며 항상 같은 순서입니다: 가로, 대각선, 세로, 반대쪽 대각선.',press:'Enter 또는 “시작”을 눌러 시작하세요.',
 c_ready:'연습 준비 완료',c_fly:'루드라가 날아오릅니다… 첫 번째 선을 준비하세요',c_or:'{n}번 선 주황색: 밟지 마세요!',c_step:'{n}번 선 위로! 바닥이 폭발합니다',c_circ:'주황색 원: 원 밖으로 나가세요',c_las:'레이저 벽 {n}: 빈틈에 서세요',c_next:'{n}번 선이 옵니다',c_end:'마무리 중…',
 d_th:'{n}번 선의 번개에 맞았습니다: 주황색일 때 선 위에 있었어요. 옆에서 기다렸다가 번개가 떨어지면 들어가세요.',d_bl:'바닥 폭발: 나머지 방이 폭발할 때 {n}번 선 위에 서 있어야 했습니다.',d_ci:'주황색 원: 원이 다 찰 때 안에 있었습니다. 폭발 직후 바로 나가거나, 다 차기 직전에 Shift로 회피하세요.',d_la:'레이저 벽 {n}에 맞았습니다. 줄이 오기 전에 두 광선 사이의 빈틈에 서세요.',d_orb:'구슬 충돌: 내 {c} 구슬이 {who}의 구슬과 닿았습니다. 빨강은 오른쪽, 파랑은 왼쪽, 다른 색과는 3m 이상 떨어지세요.',red:'빨간',blue:'파란',
 dead:'쓰러졌습니다!',win:'지켈 클리어!',win_p:'{m} 모드, {f} 페이즈. {t}명 중 {a}명 생존.',again:'Enter로 다시 하기',retry:'Enter로 재도전',loopn:' · 반복 모드가 자동으로 다시 시작합니다'},
-zh:{gl_h:'画面卡住了',gl_p:'浏览器的显存不足。请刷新页面（F5）继续练习。',lang:'语言',title:'Zikel 练习',sub:'La Academia Shugo · Ludra 圣所',start:'开始 (Enter)',mode:'模式',m0:'简单',m1:'普通',m2:'困难',zikel:'Zikel',phase:'阶段',orb:'我的宝珠',orbR:'红色（右）',orbB:'蓝色（左）',mates:'队友',pugs:'野队',speed:'游戏速度',move:'移动速度',ping:'延迟',loop:'循环',streak:'连胜',best:'最佳',group:'队伍',you:'你',dodges:'闪避',cmp:'北南东西',
+zh:{pkey:'暂停键',pwait:'请按一个键…',ptaken:'{k} 已被游戏占用',paused:'已暂停',presume:'按 {k} 继续。',phint:'可以用来暂停并讲解每个机制。',jumpk:'空格：跳跃',pov:'视角',pov1:'第一人称',pov3:'第三人称',povT:'俯视',cam:'拖动鼠标或 Q/E：旋转镜头',gl_h:'画面卡住了',gl_p:'浏览器的显存不足。请刷新页面（F5）继续练习。',lang:'语言',title:'Zikel 练习',sub:'La Academia Shugo · Ludra 圣所',start:'开始 (Enter)',mode:'模式',m0:'简单',m1:'普通',m2:'困难',zikel:'Zikel',phase:'阶段',orb:'我的宝珠',orbR:'红色（右）',orbB:'蓝色（左）',mates:'队友',pugs:'野队',speed:'游戏速度',move:'移动速度',ping:'延迟',loop:'循环',streak:'连胜',best:'最佳',group:'队伍',you:'你',dodges:'闪避',cmp:'北南东西',
 help:'WASD / 方向键：移动 · Shift：闪避 · V：切换视角 · 滚轮：缩放 · Enter：开始或重试',tw_b:'直播',yt_b:'攻略与视频',pp_b:'支持本项目',pp_s:'通过 PayPal 捐助',soc:'关注并支持本项目',
 i1:'出现一条<o>橙色线</o>：<b>不要踩上去</b>。橙色结束时会落下雷电，站在里面的人会死。',i2:'雷电一落下，<b>马上踩上这条线</b>：其余地面会爆炸，站在外面的人会死。',i3:'每条线之后，会有一道<v>激光墙</v>扫过整个房间：站在光束之间的空隙里。',i4:'脚下会落下一个<o>橙色圆圈</o>：在填满之前离开（或用 Shift 准时闪避）。',i5:'每个人都有一颗<b>宝珠</b>：<r>红色在右边</r>，<u>蓝色在左边</u>。如果你的宝珠碰到另一种颜色的宝珠，两个人都会死。',order:'共有 4 条线，顺序固定：横线、斜线、竖线、另一条斜线。',press:'按 Enter 或“开始”开始练习。',
 c_ready:'准备练习',c_fly:'Ludra 起飞了……准备第一条线',c_or:'第 {n} 条线变橙：别踩！',c_step:'踩上第 {n} 条线！地面要爆炸了',c_circ:'橙色圆圈：离开你的圆圈',c_las:'激光墙 {n}：站到空隙里',c_next:'第 {n} 条线即将出现',c_end:'即将结束……',
 d_th:'你被第 {n} 条线的雷电击中：它还是橙色时你站在上面。先在旁边等，雷电落下再进去。',d_bl:'地面爆炸：其余区域爆炸时，你必须站在第 {n} 条线上。',d_ci:'橙色圆圈：圆圈填满时你还在里面。爆炸后立刻离开，或在填满前一刻按 Shift 闪避。',d_la:'你被激光墙 {n} 击中。在光束到来前，站到两道光束之间的空隙里。',d_orb:'宝珠碰撞：你的{c}宝珠碰到了 {who} 的宝珠。红色在右，蓝色在左，与另一种颜色保持 3 米以上距离。',red:'红色',blue:'蓝色',
 dead:'你倒下了！',win:'Zikel 通关！',win_p:'{m}模式，第 {f} 阶段。{t} 人中有 {a} 人存活。',again:'按 Enter 再玩一次',retry:'按 Enter 重试',loopn:' · 循环会自动重新开始'},
-tw:{gl_h:'畫面卡住了',gl_p:'瀏覽器的顯示記憶體不足。請重新整理頁面（F5）繼續練習。',lang:'語言',title:'Zikel 練習',sub:'La Academia Shugo · Ludra 聖所',start:'開始 (Enter)',mode:'模式',m0:'簡單',m1:'普通',m2:'困難',zikel:'Zikel',phase:'階段',orb:'我的寶珠',orbR:'紅色（右）',orbB:'藍色（左）',mates:'隊友',pugs:'路人',speed:'遊戲速度',move:'移動速度',ping:'延遲',loop:'循環',streak:'連勝',best:'最佳',group:'隊伍',you:'你',dodges:'閃避',cmp:'北南東西',
+tw:{pkey:'暫停鍵',pwait:'請按一個鍵…',ptaken:'{k} 已被遊戲使用',paused:'已暫停',presume:'按 {k} 繼續。',phint:'可以用來暫停並講解每個機制。',jumpk:'空白鍵：跳躍',pov:'視角',pov1:'第一人稱',pov3:'第三人稱',povT:'俯視',cam:'拖曳滑鼠或 Q/E：旋轉鏡頭',gl_h:'畫面卡住了',gl_p:'瀏覽器的顯示記憶體不足。請重新整理頁面（F5）繼續練習。',lang:'語言',title:'Zikel 練習',sub:'La Academia Shugo · Ludra 聖所',start:'開始 (Enter)',mode:'模式',m0:'簡單',m1:'普通',m2:'困難',zikel:'Zikel',phase:'階段',orb:'我的寶珠',orbR:'紅色（右）',orbB:'藍色（左）',mates:'隊友',pugs:'路人',speed:'遊戲速度',move:'移動速度',ping:'延遲',loop:'循環',streak:'連勝',best:'最佳',group:'隊伍',you:'你',dodges:'閃避',cmp:'北南東西',
 help:'WASD / 方向鍵：移動 · Shift：閃避 · V：切換視角 · 滾輪：縮放 · Enter：開始或重試',tw_b:'直播',yt_b:'攻略與影片',pp_b:'支持這個專案',pp_s:'透過 PayPal 贊助',soc:'追蹤並支持這個專案',
 i1:'出現一條<o>橘色線</o>：<b>不要踩上去</b>。橘色結束時會落下雷電，站在裡面的人會死。',i2:'雷電一落下，<b>馬上踩上這條線</b>：其餘地面會爆炸，站在外面的人會死。',i3:'每條線之後，會有一道<v>雷射牆</v>掃過整個房間：站在光束之間的空隙裡。',i4:'腳下會落下一個<o>橘色圓圈</o>：在填滿之前離開（或用 Shift 準時閃避）。',i5:'每個人都有一顆<b>寶珠</b>：<r>紅色在右邊</r>，<u>藍色在左邊</u>。如果你的寶珠碰到另一種顏色的寶珠，兩個人都會死。',order:'共有 4 條線，順序固定：橫線、斜線、直線、另一條斜線。',press:'按 Enter 或「開始」開始練習。',
 c_ready:'準備練習',c_fly:'Ludra 起飛了……準備第一條線',c_or:'第 {n} 條線變橘：別踩！',c_step:'踩上第 {n} 條線！地面要爆炸了',c_circ:'橘色圓圈：離開你的圓圈',c_las:'雷射牆 {n}：站到空隙裡',c_next:'第 {n} 條線即將出現',c_end:'即將結束……',
@@ -207,7 +212,8 @@ const langOpen=o=>{$('langMenu').classList.toggle('open',o);$('langBtn').setAttr
 $('bots').innerHTML=[...Array(10).keys()].map(i=>`<option ${i===9?'selected':''}>${i}</option>`).join('');
 const fillPugs=()=>{const n=+$('bots').value,c=Math.min(+$('pugs').value||0,n);$('pugs').innerHTML=[...Array(n+1).keys()].map(i=>`<option ${i===c?'selected':''}>${i}</option>`).join('')};
 $('pugs').innerHTML='<option>0</option>';fillPugs();
-const ids=['mode','phase','orb','bots','pugs','gspeed','mspeed','ping','loop'];
+const ids=['mode','phase','pov','orb','bots','pugs','gspeed','mspeed','ping','loop'];
+if(store.get('pov',null)==='1')store.set('pov','3');
 for(const id of ids){const v=store.get(id,null);if(v!==null){const el=$(id);if(el.type==='checkbox')el.checked=v;else el.value=v;if(id==='bots')fillPugs()}}
 const lab=()=>{$('gsv').textContent=(+$('gspeed').value).toFixed(2)+'x';$('msv').textContent=$('mspeed').value+'%'};lab();
 const modeName=m=>L('m'+m);
@@ -216,11 +222,13 @@ function intro(){const m=+$('mode').value,f2=$('phase').value==='2';$('orbL').cl
   if(typeof last$!=='undefined'&&last$)return;$('msg').innerHTML=`<div><h2>${L('zikel')} · ${modeName(m)} · ${L('phase')} ${f2?2:1}</h2><ol>${li('i1')}${li('i2')}${m>=1?li('i3'):''}${m>=2?li('i4'):''}${f2?li('i5'):''}</ol><p>${L('order')}</p><p class="k">${L('press')}</p></div>`}
 function applyLang(){document.documentElement.lang=LANGS.find(x=>x[0]===LG)[3];
   document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=L(el.dataset.i)+(el.dataset.n?' '+el.dataset.n:'')});
+  $('helpTxt').textContent=L('help')+' · '+L('jumpk')+($('pov').value!=='top'?' · '+L('cam'):'');
+  if(!binding)$('pkeyBtn').textContent=pauseLabel;$('pkeyBtn').title=L('phint');
   document.title=L('title');$('social').setAttribute('aria-label',L('soc'));
   const cur=LANGS.find(x=>x[0]===LG);$('langBtn').innerHTML=`${flagSvg(LG)}<span>${cur[1]}</span><svg class="car" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3h8L5 8z"/></svg>`;
   $('langBtn').setAttribute('aria-label',L('lang')+': '+cur[2]);$('langBtn').title=L('lang');
   document.querySelectorAll('#langMenu button').forEach(b=>b.setAttribute('aria-checked',b.dataset.l===LG));
-  if(typeof state!=='undefined'){intro();if(last$)renderShow();partyHTML()}}
+  if(typeof state!=='undefined'){intro();if(state==='paused')renderPause();else if(last$)renderShow();partyHTML()}}
 $('langBtn').addEventListener('click',e=>{e.stopPropagation();langOpen(!$('langMenu').classList.contains('open'))});
 $('langMenu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LG=b.dataset.l;store.set('lang',LG);applyLang();langOpen(false);$('langBtn').blur()});
 document.addEventListener('click',e=>{if(!e.target.closest('#langs'))langOpen(false)});
@@ -228,22 +236,23 @@ $('langs').addEventListener('keydown',e=>{if(!$('langMenu').classList.contains('
   if(e.key==='Escape'){e.preventDefault();langOpen(false);$('langBtn').focus()}
   else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();e.stopPropagation();items[(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length].focus()}});
 for(const id of ids)$(id).addEventListener('change',()=>{const el=$(id);store.set(id,el.type==='checkbox'?el.checked:el.value);if(id==='bots')fillPugs();el.blur();if(state!=='run'){intro();if(state==='idle')$('msg').style.display='grid';buildLines();buildParty();partyHTML()}});
-$('gspeed').addEventListener('input',lab);$('mspeed').addEventListener('input',lab);
+$('pov').addEventListener('change',()=>{applyLang();pitch=0.42});$('gspeed').addEventListener('input',lab);$('mspeed').addEventListener('input',lab);
 let best=store.get('best',0),streak=0;$('best').textContent=best;
 
 // ---------- escena ----------
 const stage=$('stage');
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.localClippingEnabled=true;
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.localClippingEnabled=true;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.outputEncoding=THREE.sRGBEncoding;
 stage.prepend(renderer.domElement);
 renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();state='idle';last$=null;$('msg').innerHTML=`<div><h2 class="bad">${L('gl_h')}</h2><p>${L('gl_p')}</p></div>`;$('msg').style.display='grid'});
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0b0918,70,150);
 const cam=new THREE.PerspectiveCamera(42,1,0.1,400);
-let topView=false,zoom=1,shake=0;
-scene.add(new THREE.HemisphereLight(0xb7a6ff,0x1a1030,0.55));
+let zoom=1,shake=0,yaw=0,pitch=0.42,drag=null;
+const pov=()=>$('pov').value;
+scene.add(new THREE.HemisphereLight(0xb7a6ff,0x1a1030,0.7));
 const sun=new THREE.DirectionalLight(0xe8e0ff,0.85);sun.position.set(-14,34,18);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-32,right:32,top:32,bottom:-32,near:1,far:90});sun.shadow.bias=-0.0005;scene.add(sun);
+sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-32,right:32,top:32,bottom:-32,near:1,far:90});sun.shadow.bias=-0.0005;scene.add(sun);
 const flash=new THREE.PointLight(0xcfe6ff,0,60);flash.position.set(0,8,0);scene.add(flash);
 const clip=[new THREE.Plane(new THREE.Vector3(1,0,0),A),new THREE.Plane(new THREE.Vector3(-1,0,0),A),new THREE.Plane(new THREE.Vector3(0,0,1),A),new THREE.Plane(new THREE.Vector3(0,0,-1),A)];
 const ADD={transparent:true,depthWrite:false,blending:THREE.AdditiveBlending};
@@ -283,7 +292,7 @@ for(const [x,z] of [[-A-2.6,-A-2.6],[A+2.6,-A-2.6],[-A-2.6,A+2.6],[A+2.6,A+2.6]]
   const col=new THREE.Mesh(new THREE.CylinderGeometry(0.9,1.1,4.2,10),stoneMat);col.position.y=1.5;col.castShadow=true;g.add(col);
   const bowl=new THREE.Mesh(new THREE.CylinderGeometry(1.3,0.7,0.8,12),new THREE.MeshStandardMaterial({color:0x6b5232,metalness:0.6,roughness:0.4}));bowl.position.y=3.9;g.add(bowl);
   const f1=sprite(0xff8a3a,3.6),f2=sprite(0xffd27a,1.8);f1.position.y=f2.position.y=4.8;g.add(f1,f2);
-  const pl=new THREE.PointLight(0xff9a4a,0.9,32,2);pl.position.y=5;g.add(pl);scene.add(g);braziers.push({f1,f2,pl,ph:Math.random()*9})}
+  scene.add(g);braziers.push({f1,f2,ph:Math.random()*9})}
 const PN=260,pGeo=new THREE.BufferGeometry(),pPos=new Float32Array(PN*3);
 for(let i=0;i<PN;i++){const a=Math.random()*7,r=rnd(A+3,A+26);pPos[i*3]=Math.cos(a)*r;pPos[i*3+1]=rnd(-6,14);pPos[i*3+2]=Math.sin(a)*r}
 pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
@@ -346,7 +355,7 @@ function makeLine(b){
 // libera de la memoria gráfica todo lo que se saca de la escena (si no, cada reintento acumula piezas)
 function drop(...objs){for(const o of objs){if(!o)continue;scene.remove(o);o.traverse(n=>{if(n.geometry)n.geometry.dispose();const m=n.material;if(m)(Array.isArray(m)?m:[m]).forEach(x=>x.dispose())})}}
 function disposeLine(l){drop(l.g,l.wall,...l.cracks);l.bolts.forEach(b=>drop(b.l,b.l2,b.spk))}
-function buildLines(){beamR=+$('mode').value===2?0.9:0.45;lines.forEach(disposeLine);lines=SEQ.map(makeLine)}
+function buildLines(){const r=+$('mode').value===2?0.9:0.45;if(lines.length&&r===beamR)return;beamR=r;lines.forEach(disposeLine);lines=SEQ.map(makeLine)}
 const inBand=(l,x,z,pad=0)=>Math.abs(-l.dz*(x-l.px)+l.dx*(z-l.pz))<=W/2+pad;
 const along=(l,x,z)=>l.dx*(x-l.px)+l.dz*(z-l.pz);
 const ptOn=(l,s,lat=0)=>({x:l.px+l.dx*s-l.dz*lat,z:l.pz+l.dz*s+l.dx*lat});
@@ -388,38 +397,68 @@ function makeUnit(color,isMe,orbSide){
   const rim=flat(new THREE.RingGeometry(C_R-0.15,C_R,48),0xff8a1f,0.95,0.13,circ),fill=flat(new THREE.CircleGeometry(C_R,48),0xff7a1a,0.38,0.12,circ);
   scene.add(g);return{g,rig,mat,legs,arms,headG,orb,range,circ,fill}}
 let units=[],me=null;
+let partySig='';
+// si el grupo no cambió, reutiliza los mismos muñequitos (más rápido y sin acumular memoria)
+function resetParty(np){const nb=units.length-1,pugIdx=new Set([...Array(nb).keys()].sort(()=>Math.random()-0.5).slice(0,np));
+  for(const u of units){u.x=u.sx;u.z=u.sz;u.alive=true;u.mesh.mat.color.set(u.col);u.mesh.rig.rotation.set(0,0,0);u.mesh.rig.position.y=0;u.mesh.g.rotation.y=0;
+    if(u.mesh.orb)u.mesh.orb.visible=true;if(u.mesh.range)u.mesh.range.visible=true;if(!u.me)u.pug=pugIdx.has(u.slot);
+    u.tx=u.tz=undefined;u.lateFor=undefined;u.late=0;u.wander=0;u.jy=0;u.jv=0;u.face=0}
+  Object.assign(me,{stam:5,dashT:0,dashAt:-9,fx:0,fz:1})}
 function buildParty(){
+  const nb=+$('bots').value,np=Math.min(+$('pugs').value,nb),f2=$('phase').value==='2',mySide=+$('orb').value,sig=`${nb}|${f2}|${mySide}`;
+  if(units.length&&sig===partySig){resetParty(np);for(const u of units){u.ox=u.x;u.oz=u.z;u.circle=null;u.P={};u.Q={};u.pre=null}return}
+  partySig=sig;
   units.forEach(u=>drop(u.mesh.g,u.mesh.circ,u.mesh.orb));units=[];
-  const nb=+$('bots').value,np=Math.min(+$('pugs').value,nb),f2=$('phase').value==='2',mySide=+$('orb').value;
   me={me:true,ni:-1,x:f2?mySide*2.6:0,z:-11,alive:true,side:mySide,col:0x5fe3a1,stam:5,dashT:0,dashAt:-9,fx:0,fz:1};me.mesh=makeUnit(me.col,true,f2?mySide:0);units.push(me);
   const pugIdx=new Set([...Array(nb).keys()].sort(()=>Math.random()-0.5).slice(0,np));
   for(let i=0;i<nb;i++){const a=(i/nb)*Math.PI*2,side=i%2===0?-mySide:mySide;
     const bx=f2?side*(3+(i>>1)%3*1.6):Math.cos(a)*3.2,bz=f2?-12.5+(i>>1)*1.3:-11+Math.sin(a)*2.2;
     units.push({ni:i,x:bx,z:bz,alive:true,pug:pugIdx.has(i),slot:i,side,col:BOT_COL[i],mesh:makeUnit(BOT_COL[i],false,f2?side:0)})}
-  for(const u of units){u.ox=u.x;u.oz=u.z;u.walk=Math.random()*6;u.face=0;u.orbA=Math.random()*7;u.circle=null;u.P={};u.Q={};u.pre=null}
+  for(const u of units){u.sx=u.x;u.sz=u.z;u.ox=u.x;u.oz=u.z;u.walk=Math.random()*6;u.face=0;u.orbA=Math.random()*7;u.circle=null;u.P={};u.Q={};u.pre=null}
 }
 function partyHTML(){const f2=$('phase').value==='2';$('party').innerHTML=`<h3>${L('group')}</h3>`+units.map(u=>`<div class="${u.alive?'':'dead'}"><i style="background:#${u.col.toString(16).padStart(6,'0')}"></i>${nameOf(u)}${u.pug?' <small style="color:#ff9ea9">(PUG)</small>':''}${f2?` <small style="color:${u.side>0?'#ff5a6e':'#4aa8ff'}">●</small>`:''}</div>`).join('')}
 
+// ---------- tecla de pausa (la elige el jugador) ----------
+let pauseCode=store.get('pauseCode','KeyP'),pauseLabel=store.get('pauseLabel','P'),binding=false;
+const RESERVED=['Enter','Escape','KeyV','Space','KeyW','KeyA','KeyS','KeyD','KeyQ','KeyE','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','Tab'];
+$('pkeyBtn').addEventListener('click',()=>{binding=true;$('pkeyBtn').classList.add('wait');$('pkeyBtn').textContent=L('pwait')});
+addEventListener('keydown',e=>{
+  if(binding){e.preventDefault();e.stopImmediatePropagation();const btn=$('pkeyBtn');
+    if(e.code==='Escape'){binding=false;btn.classList.remove('wait');btn.textContent=pauseLabel;btn.blur();return}
+    if(['ControlLeft','ControlRight','AltLeft','AltRight','MetaLeft','MetaRight'].includes(e.code))return;
+    const lab=e.key&&e.key.length===1&&e.key!==' '?e.key.toUpperCase():e.code.replace(/^Key|^Digit/,'');
+    if(RESERVED.includes(e.code)){btn.textContent=L('ptaken',{k:lab});return}
+    pauseCode=e.code;pauseLabel=lab;store.set('pauseCode',pauseCode);store.set('pauseLabel',pauseLabel);binding=false;btn.classList.remove('wait');btn.textContent=pauseLabel;btn.blur();return}
+  if(e.code===pauseCode&&!e.repeat&&e.target.tagName!=='SELECT'){e.preventDefault();e.stopImmediatePropagation();togglePause()}
+},true);
+function renderPause(){$('msg').innerHTML=`<div><h2>${L('paused')}</h2><p>${L('presume',{k:`<b style="color:var(--gold)">${pauseLabel}</b>`})}</p></div>`;$('msg').style.display='grid'}
+function togglePause(){if(state==='run'){state='paused';clearKeys();renderPause()}else if(state==='paused'){state='run';clearKeys();$('msg').style.display='none'}}
+
 // ---------- entrada con ping ----------
 const keys={},queue=[];
-const MAP={KeyW:'u',ArrowUp:'u',KeyS:'d',ArrowDown:'d',KeyA:'l',ArrowLeft:'l',KeyD:'r',ArrowRight:'r',ShiftLeft:'dash',ShiftRight:'dash'};
+const MAP={KeyW:'u',ArrowUp:'u',KeyS:'d',ArrowDown:'d',KeyA:'l',ArrowLeft:'l',KeyD:'r',ArrowRight:'r',ShiftLeft:'dash',ShiftRight:'dash',KeyQ:'tl',KeyE:'tr',Space:'jump'};
 const clearKeys=()=>{for(const k in keys)keys[k]=false;queue.length=0};
 addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.target.closest('#langs'))return;
   if(e.code==='Enter'){if(e.target.tagName==='A')return;e.preventDefault();start();return}
-  if(e.code==='KeyV'){topView=!topView;return}
+  if(e.code==='KeyV'){const o=['3','top'],el=$('pov');el.value=o[(o.indexOf(el.value)+1)%2];el.dispatchEvent(new Event('change'));return}
   const k=MAP[e.code];if(!k)return;e.preventDefault();
-  if(k==='dash'&&e.repeat)return;
+  if((k==='dash'||k==='jump')&&e.repeat)return;
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   queue.push({t:performance.now(),k,d:true})});
 addEventListener('keyup',e=>{const k=MAP[e.code];if(k)queue.push({t:performance.now(),k,d:false});if(e.key==='Meta'||e.key==='Control'||e.key==='Alt')clearKeys()});
 addEventListener('blur',clearKeys);document.addEventListener('visibilitychange',clearKeys);
-stage.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.min(1.5,Math.max(0.6,zoom+Math.sign(e.deltaY)*0.06))},{passive:false});
+stage.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.min(1.6,Math.max(0.5,zoom+Math.sign(e.deltaY)*0.06))},{passive:false});
+// girar la cámara arrastrando el mouse (1ra y 3ra persona)
+renderer.domElement.addEventListener('pointerdown',e=>{if(pov()==='top')return;drag={x:e.clientX,y:e.clientY};try{renderer.domElement.setPointerCapture(e.pointerId)}catch(_){}});
+renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag.x)*0.006;pitch=Math.max(0.05,Math.min(1.25,pitch+(e.clientY-drag.y)*0.004));drag={x:e.clientX,y:e.clientY}});
+addEventListener('pointerup',()=>{drag=null});
+renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
 $('start').onclick=()=>{$('start').blur();start()};
 document.querySelectorAll('.social a').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>a.blur(),0)));
 
 // ---------- estado ----------
 let state='idle',t=0,restartAt=0,dropT=[];
-function start(){clearKeys();buildLines();buildParty();partyHTML();t=0;state='run';dropT=[0,1,2,3].map(()=>rnd(C_DROP[0],C_DROP[1]));blast.material.opacity=0;$('msg').style.display='none';last$=null}
+function start(){clearKeys();yaw=0;pitch=0.42;buildLines();buildParty();partyHTML();t=0;state='run';dropT=[0,1,2,3].map(()=>rnd(C_DROP[0],C_DROP[1]));blast.material.opacity=0;$('msg').style.display='none';last$=null}
 function die(u,why){if(!u.alive)return;u.alive=false;u.mesh.mat.color.set(0x55506e);u.mesh.rig.rotation.x=-Math.PI/2;u.mesh.rig.position.y=0.35;if(u.mesh.orb)u.mesh.orb.visible=false;if(u.mesh.range)u.mesh.range.visible=false;
   if(u.me){state='dead';streak=0;$('streak').textContent=0;show('bad',()=>L('dead'),why);if($('loop').checked)restartAt=performance.now()+2400}partyHTML()}
 function win(){state='won';streak++;if(streak>best){best=streak;store.set('best',best)}$('streak').textContent=streak;$('best').textContent=best;
@@ -476,13 +515,17 @@ function botGoal(u,k){
 // ---------- bucle ----------
 let last=performance.now();
 function frame(now){
+  requestAnimationFrame(frame);
+  try{frameBody(now)}catch(err){console.error(err);errCount++;if(errCount===30){state='dead';last$={cls:'bad',h:()=>L('gl_h'),p:()=>L('gl_p')};renderShow()}}}
+let errCount=0;
+function frameBody(now){
   const rdt=Math.min(0.05,(now-last)/1000);last=now;
   const ping=+$('ping').value;
-  while(queue.length&&now-queue[0].t>=ping){const q=queue.shift();if(q.k==='dash'){if(q.d)keys.dashPress=true}else keys[q.k]=q.d}
+  while(queue.length&&now-queue[0].t>=ping){const q=queue.shift();if(q.k==='dash'){if(q.d)keys.dashPress=true}else if(q.k==='jump'){if(q.d)keys.jumpPress=true}else keys[q.k]=q.d}
   const gdt=rdt*(+$('gspeed').value);
-  if(state==='run')step(gdt);else keys.dashPress=false;
+  if(state==='run'){const n=Math.ceil(gdt/0.025);for(let i=0;i<n&&state==='run';i++)step(gdt/n)}else if(state!=='paused'){keys.dashPress=false;keys.jumpPress=false}
   if(restartAt&&now>restartAt){restartAt=0;start()}
-  draw(now,rdt);requestAnimationFrame(frame);
+  draw(now,rdt);
 }
 function step(dt){
   const t0=t;t+=dt;const mode=+$('mode').value,f2=f2on();
@@ -490,9 +533,13 @@ function step(dt){
   const nk=Math.min(3,k+1),cur=k>=0?lines[k]:null,nxt=nk>k?lines[nk]:null;
   // jugador
   const base=6*(+$('mspeed').value/100);
-  let mx=(keys.r?1:0)-(keys.l?1:0),mz=(keys.d?1:0)-(keys.u?1:0);const m=Math.hypot(mx,mz);if(m){mx/=m;mz/=m;me.fx=mx;me.fz=mz}
+  if(pov()!=='top')yaw+=((keys.tr?1:0)-(keys.tl?1:0))*2.2*dt;
+  const ix=(keys.r?1:0)-(keys.l?1:0),iz=(keys.u?1:0)-(keys.d?1:0),Y=pov()==='top'?0:yaw;
+  let mx=ix*Math.cos(Y)+iz*Math.sin(Y),mz=ix*Math.sin(Y)-iz*Math.cos(Y);const m=Math.hypot(mx,mz);if(m){mx/=m;mz/=m;me.fx=mx;me.fz=mz}
   me.stam=Math.min(5,me.stam+dt*0.5);
   if(keys.dashPress){keys.dashPress=false;if(me.stam>=1&&me.alive){me.stam-=1;me.dashT=0.25;me.dashAt=t;me.dvx=me.fx;me.dvz=me.fz}}
+  if(keys.jumpPress){keys.jumpPress=false;if(me.alive&&!(me.jy>0)){me.jy=0.001;me.jv=6.5}}
+  if(me.jy>0){me.jy+=me.jv*dt;me.jv-=18*dt;if(me.jy<=0){me.jy=0;me.jv=0}}
   if(me.alive){let sp=base,dx=mx,dz=mz;if(me.dashT>0){me.dashT-=dt;sp=4/0.25;dx=me.dvx;dz=me.dvz}
     me.x=Math.max(-A+0.6,Math.min(A-0.6,me.x+dx*sp*dt));me.z=Math.max(-A+0.6,Math.min(A-0.6,me.z+dz*sp*dt))}
   // bots
@@ -513,8 +560,8 @@ function step(dt){
         if(Math.hypot(u.x-c.x,u.z-c.z)<C_R+0.3){if(u.me&&t-me.dashAt<0.45&&t-me.dashAt>=0){}else die(u,()=>L('d_ci'))}}}
     // muro láser (normal y difícil)
     const r1=rowPos(i,t0),r2=rowPos(i);
-    if(r2!==null&&r1!==null&&r2>r1){const L=lines[i];for(const u of units){if(!u.alive)continue;const a=u.x*L.m.x+u.z*L.m.z,lat=u.x*L.n.x+u.z*L.n.z;
-      if(a>=r1-hitR()&&a<=r2+hitR()&&!inGap(L,lat))die(u,()=>L('d_la',{n:i+1}))}}
+    if(r2!==null&&r1!==null&&r2>r1){const LW=lines[i];for(const u of units){if(!u.alive)continue;const a=u.x*LW.m.x+u.z*LW.m.z,lat=u.x*LW.n.x+u.z*LW.n.z;
+      if(a>=r1-hitR()&&a<=r2+hitR()&&!inGap(LW,lat))die(u,()=>L('d_la',{n:i+1}))}}
   }
   for(const u of units)if(u.circle&&t>u.circle.end+0.3)u.circle=null;
   // orbes (fase 2): un rojo y un azul no se pueden tocar
@@ -537,11 +584,16 @@ function castInfo(){
   return[L('c_end'),1];
 }
 const V=new THREE.Vector3();
-function place(el,x,z,y=0){V.set(x,y,z).project(cam);el.style.left=((V.x+1)/2*stage.clientWidth)+'px';el.style.top=((1-V.y)/2*stage.clientHeight)+'px'}
+function place(el,x,z,y=0){V.set(x,y,z).project(cam);el.style.display=V.z>1||Math.abs(V.x)>1.05||Math.abs(V.y)>1.05?'none':'';el.style.left=((V.x+1)/2*stage.clientWidth)+'px';el.style.top=((1-V.y)/2*stage.clientHeight)+'px'}
+let lastW=0,lastH=0,lastPips='';
 function draw(now,rdt){
-  const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+  const w=stage.clientWidth,h=stage.clientHeight;if(w!==lastW||h!==lastH){lastW=w;lastH=h;renderer.setSize(w,h,false)}cam.aspect=w/h;
   const fit=Math.max(1,1.15/cam.aspect),sx=(Math.random()-0.5)*shake,sz=(Math.random()-0.5)*shake;shake=Math.max(0,shake-rdt*1.6);
-  if(topView){cam.position.set(sx,66*zoom*fit,0.01+sz);cam.lookAt(sx,0,-1+sz)}else{cam.position.set(sx,44*zoom*fit,37*zoom*fit+sz);cam.lookAt(sx,0,-3+sz)}
+  const P=pov(),fx=Math.sin(yaw),fz=-Math.cos(yaw);
+  if(P==='top'||!me){cam.fov=42;cam.position.set(sx,44*zoom*fit,37*zoom*fit+sz);cam.lookAt(sx,0,-3+sz)}
+  else if(P==='3'){cam.fov=60;const d=9*zoom,h=Math.sin(pitch)*d,hd=Math.cos(pitch)*d;
+    V.set(me.x-fx*hd+sx,1.8+h+(me.jy||0)*0.5,me.z-fz*hd+sz);cam.position.lerp(V,state==='run'?Math.min(1,rdt*12):1);cam.lookAt(me.x+fx*2,1.6+(me.jy||0)*0.5,me.z+fz*2)}
+
   cam.updateProjectionMatrix();
   const live=state!=='idle',f2=f2on(),T=now/1000,mode=+$('mode').value;
   // dragón volando
@@ -568,10 +620,10 @@ function draw(now,rdt){
   blast.material.opacity=live?(fl?0.6:Math.max(0,blast.material.opacity-0.04)):0;
   pupils.forEach(p=>p.material.color.set(angry?0xff8a1f:0x3ee08a));
   rune.material.opacity=0.16+0.08*Math.sin(T*1.5);
-  for(const br of braziers){const f=0.85+0.25*Math.sin(T*9+br.ph)+0.1*Math.random();br.f1.scale.set(3.4*f,4.2*f,1);br.f2.scale.setScalar(1.8*f);br.pl.intensity=0.8*f}
+  for(const br of braziers){const f=0.85+0.25*Math.sin(T*9+br.ph)+0.1*Math.random();br.f1.scale.set(3.4*f,4.2*f,1);br.f2.scale.setScalar(1.8*f)}
   const pa=pGeo.attributes.position.array;for(let i=0;i<PN;i++){pa[i*3+1]+=rdt*0.8;if(pa[i*3+1]>14)pa[i*3+1]=-6}pGeo.attributes.position.needsUpdate=true;
   for(const u of units){const M=u.mesh,dx=u.x-u.ox,dz=u.z-u.oz,sp=Math.hypot(dx,dz)/Math.max(rdt,1e-3);u.ox=u.x;u.oz=u.z;
-    M.g.position.set(u.x,0,u.z);
+    M.g.position.set(u.x,u.jy||0,u.z);
     if(u.alive){if(sp>0.3)u.face=Math.atan2(dx,dz);let df=u.face-M.g.rotation.y;df=Math.atan2(Math.sin(df),Math.cos(df));M.g.rotation.y+=df*Math.min(1,rdt*14);
       const amt=Math.min(1,sp/5);u.walk+=rdt*sp*1.9;const sw=Math.sin(u.walk)*0.8*amt;
       M.legs[0].rotation.x=sw;M.legs[1].rotation.x=-sw;M.arms[0].rotation.x=-sw*0.9;M.arms[1].rotation.x=sw*0.9;
@@ -579,7 +631,7 @@ function draw(now,rdt){
     if(M.orb&&u.alive){u.orbA+=rdt*3;M.orb.position.set(u.x+Math.cos(u.orbA)*1.1,1.4+0.15*Math.sin(u.orbA*2),u.z+Math.sin(u.orbA)*1.1)}
     const c=u.circle;M.circ.visible=!!(c&&live&&t<c.end+0.15);if(M.circ.visible){M.circ.position.set(c.x,0,c.z);const f=Math.min(1,(t-c.at)/C_FILL);M.fill.scale.set(Math.max(0.01,f),Math.max(0.01,f),1);M.fill.material.opacity=t>=c.end?0.85:0.38}}
   const [nm,p]=castInfo();$('castName').textContent=nm;$('castFill').style.width=Math.max(0,Math.min(100,p*100))+'%';
-  $('pips').innerHTML=[0,1,2,3,4].map(i=>`<i><b style="transform:scaleX(${me?Math.max(0,Math.min(1,me.stam-i)):1})"></b></i>`).join('');
+  {const ph=[0,1,2,3,4].map(i=>`<i><b style="transform:scaleX(${me?Math.max(0,Math.min(1,me.stam-i)).toFixed(2):1})"></b></i>`).join('');if(ph!==lastPips){lastPips=ph;$('pips').innerHTML=ph}}
   {const c=[...L('cmp')];$('cN').textContent=c[0];$('cS').textContent=c[1];$('cE').textContent=c[2];$('cO').textContent=c[3]}place($('cN'),0,-A-7,14);place($('cS'),0,A+2.4);place($('cE'),A+2.4,0);place($('cO'),-A-2.4,0);
   renderer.render(scene,cam);
 }
