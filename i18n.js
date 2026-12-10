@@ -336,7 +336,7 @@
     });
 
     // los simuladores leen su idioma de aquí (mismo sitio)
-    try { localStorage.setItem("zk2_lang", JSON.stringify(lang)); } catch (e) {}
+    try { ["zk2_lang", "uru_lang", "bingo_lang"].forEach(function (k) { localStorage.setItem(k, JSON.stringify(lang)); }); } catch (e) {}
     document.querySelectorAll("iframe[data-sim]").forEach(function (f) {
       var src = f.getAttribute("data-sim");
       if (f.getAttribute("src") !== src) f.setAttribute("src", src);

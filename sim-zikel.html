@@ -230,7 +230,7 @@ function applyLang(){document.documentElement.lang=LANGS.find(x=>x[0]===LG)[3];
   document.querySelectorAll('#langMenu button').forEach(b=>b.setAttribute('aria-checked',b.dataset.l===LG));
   if(typeof state!=='undefined'){intro();if(state==='paused')renderPause();else if(last$)renderShow();partyHTML()}}
 $('langBtn').addEventListener('click',e=>{e.stopPropagation();langOpen(!$('langMenu').classList.contains('open'))});
-$('langMenu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LG=b.dataset.l;store.set('lang',LG);applyLang();langOpen(false);$('langBtn').blur()});
+$('langMenu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LG=b.dataset.l;store.set('lang',LG);applyLang();langOpen(false);$('langBtn').blur();document.activeElement&&document.activeElement.blur&&document.activeElement.blur()});
 document.addEventListener('click',e=>{if(!e.target.closest('#langs'))langOpen(false)});
 $('langs').addEventListener('keydown',e=>{if(!$('langMenu').classList.contains('open'))return;const items=[...$('langMenu').querySelectorAll('button')],i=items.indexOf(document.activeElement);
   if(e.key==='Escape'){e.preventDefault();langOpen(false);$('langBtn').focus()}
