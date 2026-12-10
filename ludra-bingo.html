@@ -53,12 +53,13 @@
       <h1 data-i18n="mech.title" data-i18n-args='{"name": "Bingo"}'>Mecánica Bingo</h1>
       <p data-i18n="mech.page" data-i18n-args='{"name": "Bingo"}'>Practicá la mecánica de Bingo.</p>
     </section>
-    <!-- Acá va el simulador de Mecánica Bingo -->
-    <section class="sim-stage" id="sim">
-      <div>
-        <strong data-i18n="stage.title">Simulador en desarrollo</strong>
-        <span data-i18n="stage.text">Muy pronto vas a poder practicar acá.</span>
+    <section class="sim-embed">
+      <div class="sim-tools">
+        <span data-i18n="sim.focus" class="hint">Hacé clic en el simulador para usar el teclado.</span>
+        <button type="button" class="btn" data-fullscreen="sim-bingo"><span data-i18n="sim.full">Pantalla completa</span></button>
+        <a class="btn" href="/sim-bingo?v=fb148609" target="_blank" rel="noopener"><span data-i18n="sim.open">Abrir en pestaña nueva</span></a>
       </div>
+      <iframe id="sim-bingo" data-sim="/sim-bingo?v=fb148609" title="Simulador" allow="fullscreen" allowfullscreen></iframe>
     </section>
 
   </main>
