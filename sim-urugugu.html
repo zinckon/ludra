@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Práctica de Urugugu</title>
-<meta name="claude:search" content="Simulador 3D en español para practicar la fase 1 del jefe Ludra (Santuario) de AION 2, con la mecánica Urugugu. Un muñequito con piernas y manos salta para agarrar orbes azules, bloquea el orbe rojo, esquiva tornados, anillos, el rayo del ojo y los rayos del cielo en una arena redonda de piedra alrededor de un dragoncito. Minijuego de práctica de raid estilo MMO, con modos fácil, normal y difícil y compañeros bot.">
+<meta name="claude:search" content="Simulador 3D en español para practicar la fase 1 del jefe Ludra (Santuario) de AION 2, con la mecánica Urugugu. Un muñequito con piernas y manos agarra orbes azules, bloquea el orbe rojo, esquiva tornados, anillos, el rayo del ojo y los rayos del cielo en una arena redonda de piedra alrededor de un dragoncito. Minijuego de práctica de raid estilo MMO, con modos fácil, normal y difícil y compañeros bot.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -114,7 +114,7 @@ button,select,input{font:inherit;color:inherit}
     <a class="yt" href="https://www.youtube.com/@zinckon2488" target="_blank" rel="noopener" title="Zinckon en YouTube"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.3v7.4l6-3.7z" fill="currentColor"/></svg></span><span class="tx"><b data-i="yt_b">Guías y videos</b><small>YouTube</small></span></a>
     <a class="pp" href="https://www.paypal.com/donate/?hosted_button_id=66KSKZ3Y7M7Y8" target="_blank" rel="noopener" title="Donar con PayPal"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg></span><span class="tx"><b data-i="pp_b">Apoyá el proyecto</b><small data-i="pp_s">Donar con PayPal</small></span></a>
   </nav>
-  <div class="help" id="helpTxt">WASD / flechas: moverse · Espacio: saltar (orbes azules y anillos) · F: bloquear (orbe rojo) · Shift: esquivar · Q/E o arrastrar el mouse: girar la cámara · V: vista · Enter: iniciar o reintentar</div>
+  <div class="help" id="helpTxt">WASD / flechas: moverse · Espacio: saltar (anillos) · F: bloquear (orbe rojo) · Shift: esquivar · Q/E o arrastrar el mouse: girar la cámara · V: vista · Enter: iniciar o reintentar</div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -130,7 +130,7 @@ const TX={
  gl_h:'Se trabó el gráfico',gl_p:'El navegador se quedó sin memoria de video. Recargá la página (F5) para seguir practicando.',
  d_redexp:'El orbe rojo te explotó: solo se toma con el bloqueo activo (F). Si no sos quien lo toma, no lo toques.',
  d_redland:'El orbe rojo tocó el piso{who}: muere todo el grupo. El que lo toma se para debajo y activa el bloqueo (F) cuando baja.',
- d_blueland:'Un orbe azul tocó el piso{who}: hay que agarrarlo saltando (Espacio) antes de que caiga.',
+ d_blueland:'Un orbe azul tocó el piso{who}: hay que pararse debajo y agarrarlo antes de que caiga.',
  d_ring:'Te alcanzó el anillo de Ludra: saltá (Espacio) justo cuando pasa por debajo tuyo.',
  d_fire:'Fuego de Ludra: tenías que estar adentro del círculo seguro alrededor de Ludra.',
  d_tornado:'Te atrapó un tornado de Urugugu: esquivalos mientras vas por tu orbe.',
@@ -144,11 +144,11 @@ const TX={
  c_eye:'Ojo de Ludra sobre {n}: el cono va hacia esa persona',c_eyeL:'¡Dirección fijada! Salí del cono',c_eyeMe:'¡Ludra te marcó! Apuntá el cono lejos del grupo',
  c_light:'Rayo: esquivá con Shift justo antes de que caiga',c_fin:'Ludra se eleva: salí del círculo rojo grande',c_end:'Terminando…',
  i_h:'Ludra fase 1 · {m}',
- i1:'Ludra invoca <r>1 orbe rojo</r> y <u>4 azules</u> que caen en unos 7 segundos. Los azules se agarran <b>saltando</b> (Espacio). El rojo lo toma quien tenga el rol, parado debajo y con el <b>bloqueo</b> activo (F). Si un orbe toca el piso, muere todo el grupo.',
+ i1:'Ludra invoca <r>1 orbe rojo</r> y <u>4 azules</u> que caen en unos 7 segundos. Los azules se agarran <b>parándote debajo</b> (podés saltar o no). El rojo lo toma quien tenga el rol, parado debajo y con el <b>bloqueo</b> activo (F). Si un orbe toca el piso, muere todo el grupo.',
  i1h:'En Difícil hay <r>2 orbes rojos</r>: uno adelante de Ludra (tanque) y otro atrás (clérigo).',
  i2:'Mientras caen los orbes salen <v>2 anillos</v> desde Ludra: saltá justo cuando te pasan.',
  i3:'Ludra marca un <o>círculo grande</o> a su alrededor y escupe fuego afuera: <b>entrá al círculo</b>.',
- i4:'Ludra cae y empieza <b>Urugugu</b>: <v>tornados</v> que recorren la sala mientras caen orbes azules. Esquivalos y agarrá tu orbe.',
+ i4:'Ludra cae y empieza <b>Urugugu</b>: antes se <r>marca en el suelo la ruta</r> y después salen <v>tornados</v> en línea recta desde Ludra hacia los bordes, mientras caen orbes azules. Salí de las rutas marcadas y agarrá tu orbe. En Difícil, además, hay tornados que deambulan por la sala.',
  i5:'Ludra marca a alguien con un <v>ojo</v>. Unos segundos después fija la dirección y dispara un <v>cono</v> que se abre desde Ludra: <b>salí del cono</b>. Si te marca a vos, apuntalo lejos del grupo.',
  i6:'Cae un <u>rayo</u> sobre cada uno: <b>esquivá con Shift</b> justo antes de que el círculo se llene.',
  i7:'Otra vez orbes azules con tornados. Al final Ludra se eleva y pinta de <r>rojo casi toda la plataforma circular</r>: <b>salí hacia los bordes del cuadrado</b>.',
@@ -281,10 +281,10 @@ const ORB_H=12;
 function plan(m){return{
   orbA:{sum:3,land:10,reds:m===2?2:1},rings:m>=1?[7.0,8.4]:[],
   fire:{cast:12,hit:18,r:14},stag:[18.4,21],
-  uru1:{t0:21,t1:31,n:[4,5,6][m],sp:[3,3.6,4.2][m],sum:23,land:30},
-  eye:{mark:32.5,lock:36.5,fire:37.7,half:[0.21,0.25,0.31][m]},
+  uru1:{t0:21,t1:31,n:[0,0,3][m],sp:4,sum:23,land:30},tw:{per:[3,4,4][m],gap:[3.2,2.6,2.8][m],v:[8,9,9.5][m]},
+  eye:{mark:32.5,lock:36.5,fire:37.7,half:[0.34,0.38,0.44][m]},
   light:m===2?[41.5,43.3]:[41.5],
-  uru2:{t0:44,t1:54,n:[4,5,6][m],sp:[3,3.6,4.2][m],sum:46,land:53},rings2:m===2?[50,51.4]:[],
+  uru2:{t0:44,t1:54,n:[0,0,3][m],sp:4,sum:46,land:53},rings2:m===2?[50,51.4]:[],
   fin:{rise:54.5,cast:55,hit:61,r:19.5},end:62}}
 const SECT={all:0,orbs:0,uru:18.6,eye:31,light:38.6,fin:42.6};
 let PL=plan(1);
@@ -312,7 +312,8 @@ function assignOrbs(){const role=$('role').value,bots=units.filter(u=>!u.me&&u.a
   const busy=new Set(reds.map(o=>o.owner).filter(Boolean));if(!reds.length&&tank)busy.add(tank);
   const free=blues.slice().sort(()=>Math.random()-0.5);
   if(me.alive&&!busy.has(me)&&!(role==='tank'&&!reds.length)){const o=free.shift();if(o){o.owner=me;busy.add(me)}}
-  for(const b of bots){if(busy.has(b))continue;const o=free.shift();if(!o)break;o.owner=b;busy.add(b)}
+  const pairs=[];for(const b of bots)if(!busy.has(b))for(const o of free)pairs.push([d2(b,o),b,o]);pairs.sort((x,y)=>x[0]-y[0]);
+  for(const [,b,o] of pairs){if(busy.has(b)||o.owner)continue;o.owner=b;busy.add(b)}
   for(const u of units)u.skipOrb=u.pug&&Math.random()<0.25}
 
 // ---------- anillos, fuego, tornados, ojo, rayo y círculo final ----------
@@ -338,12 +339,23 @@ function makeTornado(){const g=new THREE.Group();scene.add(g);
   const sg=new THREE.BufferGeometry(),sp=new Float32Array(SNOW*3);sg.setAttribute('position',new THREE.BufferAttribute(sp,3));const snow=new THREE.Points(sg,snowMat);snow.frustumCulled=false;
   const seed=[...Array(SNOW)].map(()=>({a:rnd(0,7),h:rnd(0,8),r:rnd(-0.4,0.9),v:rnd(3,6)}));
   g.add(outer,inner,core,dust,snow);g.visible=false;return{g,parts:[outer,inner,core],snow,seed,x:0,z:0,vx:0,vz:0,on:false}}
-const tornPool=[...Array(8)].map(makeTornado);
+const tornPool=[...Array(14)].map(makeTornado);
+const TEL=1.6,LANE_W=T_R*2+0.6,LANE_L=44;
+const laneTex=canvasTex(128,64,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='rgba(255,255,255,.35)';g.fillRect(0,0,w,h);g.strokeStyle='rgba(255,255,255,1)';g.lineWidth=12;g.lineJoin='round';g.beginPath();g.moveTo(34,8);g.lineTo(86,32);g.lineTo(34,56);g.stroke();g.fillStyle='rgba(255,255,255,.9)';g.fillRect(0,0,w,5);g.fillRect(0,h-5,w,5)});
+laneTex.wrapS=THREE.RepeatWrapping;laneTex.repeat.set(LANE_L/4.4,1);
+const lanePool=[...Array(14)].map(()=>{const m=flat(new THREE.PlaneGeometry(LANE_L,LANE_W).translate(DR+LANE_L/2,0,0),0xff4d6a,0,0.1);m.material.map=laneTex;m.material.blending=THREE.AdditiveBlending;m.visible=false;return m});
+let lanes=[];
+function planLanes(ph,W){hideLanes();let k=0;
+  for(let tw=ph.t0;tw+TEL<=ph.t1-3;tw+=W.gap){const base=rnd(0,Math.PI*2);for(let i=0;i<W.per;i++){const a=base+i*Math.PI*2/W.per+rnd(-0.3,0.3);lanes.push({a,cx:Math.cos(a),cz:Math.sin(a),tw,tg:tw+TEL,v:W.v,mesh:lanePool[k++%lanePool.length],torn:null,done:false})}}}
+function hideLanes(){lanes.forEach(l=>{l.mesh.visible=false;if(l.torn)freeTorn(l.torn)});lanes=[]}
+function freeTorn(o){o.on=false;o.g.visible=false;torns=torns.filter(q=>q!==o)}
+function grabTorn(){return tornPool.find(q=>!q.on)}
 let torns=[];
-function spawnTornados(n,sp){torns=[];for(let i=0;i<n;i++){const o=tornPool[i];let x,z,ok=false;
+function spawnTornados(n,sp){for(let i=0;i<n;i++){const o=grabTorn();if(!o)return;let x,z,ok=false;
     for(let tries=0;tries<40&&!ok;tries++){const a=rnd(0,Math.PI*2),r=rnd(10,23);x=Math.max(-A+3,Math.min(A-3,Math.cos(a)*r));z=Math.max(-A+3,Math.min(A-3,Math.sin(a)*r));ok=units.every(u=>!u.alive||Math.hypot(u.x-x,u.z-z)>8)&&Math.hypot(x-DC.x,z-DC.z)>DR+3}
-    const h=rnd(0,Math.PI*2);Object.assign(o,{x,z,vx:Math.cos(h)*sp,vz:Math.sin(h)*sp,on:true});o.g.visible=true;torns.push(o)}}
-function hideTornados(){tornPool.forEach(o=>{o.on=false;o.g.visible=false});torns=[]}
+    const h=rnd(0,Math.PI*2);Object.assign(o,{x,z,vx:Math.cos(h)*sp,vz:Math.sin(h)*sp,on:true,dirn:false});o.g.visible=true;torns.push(o)}}
+function hideTornados(){hideLanes();tornPool.forEach(o=>{o.on=false;o.g.visible=false});torns=[]}
+function hideWander(){torns.filter(o=>!o.dirn).forEach(freeTorn)}
 // ojo
 const eyeMark=new THREE.Group();{const w=new THREE.Mesh(new THREE.SphereGeometry(0.55,20,12),new THREE.MeshBasicMaterial({color:0xffffff}));w.scale.set(1.4,0.8,0.5);
   const iris=new THREE.Mesh(new THREE.SphereGeometry(0.32,16,10),new THREE.MeshBasicMaterial({color:0xb04cff}));iris.position.z=0.22;iris.scale.set(1,1,0.4);
@@ -465,7 +477,7 @@ function botThink(u,dt){
   // orbes
   const mine=orbs.find(o=>o.active&&!o.taken&&o.owner===u);
   if(mine){tg={x:mine.x,z:mine.z};const close=d2(u,mine)<1.1;
-    if(close&&!u.skipOrb){if(mine.red){if(mine.y<=2.35&&u.blockUntil<t)block(u)}else if(mine.y<=3.2&&!(u.jy>0))jump(u)}}
+    if(close&&!u.skipOrb){if(mine.red){if(mine.y<=2.35&&u.blockUntil<t)block(u)}}}
   // anillos: saltar cuando llega
   {const d=d2(u,DC),vr=(d-(u.pd??d))/Math.max(dt,1e-3);u.pd=d;
     ringR.forEach((rr,i)=>{if(rr>0&&u.jy===0&&d>rr){const tta=(d-rr)/Math.max(1,11-vr);if(tta<0.2&&!pugFail(u,'ring'+i+(t>40?'b':'a'),0.25)){if(mine&&mine.red&&d2(u,mine)<1.6&&mine.y<=4.3)block(u);jump(u)}}})}
@@ -481,9 +493,16 @@ function botThink(u,dt){
   for(const T of P.light)if(t>=T-0.22&&t<T-0.02&&u.dashAt<T-1&&!pugFail(u,'light'+T,0.35))u.dashAt=t;
   // tornados: alejarse
   const urgent=mine&&mine.y<=4.5,RA=urgent?T_R+1.7:6.2;
-  for(const o of torns)for(const la of[0,0.5]){const ox=o.x+o.vx*la,oz=o.z+o.vz*la,d=Math.hypot(u.x-ox,u.z-oz);if(d<RA&&d>0.01){const k=(RA-d)*2.8;tg={x:tg.x+(u.x-ox)/d*k,z:tg.z+(u.z-oz)/d*k}}}
+  for(const ln of lanes){if(ln.done||t<ln.tw)continue;const ax=u.x-DC.x,az=u.z-DC.z,al=ax*ln.cx+az*ln.cz,lat=-ax*ln.cz+az*ln.cx;
+    const tp=ln.torn?Math.hypot(ln.torn.x-DC.x,ln.torn.z-DC.z):DR;
+    if(al>tp-2.6&&Math.abs(lat)<T_R+1.3&&!pugFail(u,'lane'+ln.tg+ln.a,0.12)){const eta=t<ln.tg?(ln.tg-t)+(al-DR)/ln.v:(al-tp)/ln.v;
+      const grabIn=mine&&!mine.red&&d2(u,mine)<1.4?Math.max(0,mine.y-3.2)/(ORB_H/7):99;
+      if(eta<(urgent?1.2:1.7)&&!(grabIn+0.2<eta)){const sg=lat>=0?1:-1,L2=T_R+1.9;tg={x:DC.x+ln.cx*al-ln.cz*sg*L2,z:DC.z+ln.cz*al+ln.cx*sg*L2}}}}
+  for(const o of torns)if(!o.dirn)for(const la of[0,0.5]){const ox=o.x+o.vx*la,oz=o.z+o.vz*la,d=Math.hypot(u.x-ox,u.z-oz);if(d<RA&&d>0.01){const k=(RA-d)*2.8;tg={x:tg.x+(u.x-ox)/d*k,z:tg.z+(u.z-oz)/d*k}}}
   if(u.pug&&R()<0.002)u.wander=t+1.2;
   if(u.pug&&u.wander>t)tg={x:u.x+Math.sin(t*3+u.slot)*3,z:u.z+Math.cos(t*2)*3};
+  {const sx=tg.x-u.x,sz=tg.z-u.z,L2=sx*sx+sz*sz;if(L2>1){const k=Math.max(0,Math.min(1,((DC.x-u.x)*sx+(DC.z-u.z)*sz)/L2)),cx=u.x+sx*k-DC.x,cz=u.z+sz*k-DC.z;
+    if(k>0.02&&k<0.98&&Math.hypot(cx,cz)<DR+2.4){const a0=fromDC(u);let da=Math.atan2(tg.z-DC.z,tg.x-DC.x)-a0;da=Math.atan2(Math.sin(da),Math.cos(da));tg=atR(a0+Math.sign(da||1)*0.7,Math.max(Math.hypot(u.x-DC.x,u.z-DC.z),9))}}}
   u.tx=tg.x;u.tz=tg.z;const ddx=tg.x-u.x,ddz=tg.z-u.z,d=Math.hypot(ddx,ddz),sp=6.5*Math.min(1,d/0.4);
   if(d>0.05){u.x+=ddx/d*Math.min(d,sp*dt);u.z+=ddz/d*Math.min(d,sp*dt)}}
 function block(u){if(u.alive&&t>=(u.blockCd||-9)&&u.blockUntil<t){u.blockUntil=t+1.2;u.blockCd=t+4}}
@@ -522,8 +541,8 @@ function step(dt){
   const orbPhases=[[P.orbA,P.orbA.reds],[P.uru1,0],[P.uru2,0]];
   for(const [ph,reds] of orbPhases)if(crossed(ph.sum,t0))spawnOrbs(ph,reds);
   for(const o of orbs){if(!o.active)continue;o.y=Math.max(0,ORB_H*(1-(t-o.t0)/(o.t1-o.t0)));
-    if(!o.taken)for(const u of units){if(!u.alive||o.taken)continue;if(d2(u,o)<1.5&&o.y<=2.2+u.jy){
-        if(o.red){o.taken=true;if(u.blockUntil<t)die(u,L('d_redexp'))}else if(u.jy>0.25)o.taken=true}}
+    if(!o.taken)for(const u of units){if(!u.alive||o.taken)continue;if(d2(u,o)<1.5&&o.y<=(o.red?2.2:3.2)+u.jy){
+        if(o.red){o.taken=true;if(u.blockUntil<t)die(u,L('d_redexp'))}else o.taken=true}}
     if(o.taken){o.active=false;o.g.visible=false;continue}
     if(o.y<=0){const who=o.owner?L('who',{n:nameOf(o.owner)}):'';o.active=false;o.g.visible=false;if(state==='run')wipe(L(o.red?'d_redland':'d_blueland',{who}));return}}
   // ---- anillos (Normal y Difícil)
@@ -533,9 +552,12 @@ function step(dt){
   // ---- fuego afuera del círculo
   if(t>=P.fire.hit&&t0<P.fire.hit+0.15){for(const u of units)if(u.alive&&d2(u,DC)>P.fire.r+0.2)die(u,L('d_fire'));if(crossed(P.fire.hit,t0))shake=0.7}
   // ---- tornados
-  for(const ph of[P.uru1,P.uru2]){if(crossed(ph.t0,t0))spawnTornados(ph.n,ph.sp);if(crossed(ph.t1,t0))hideTornados()}
+  for(const ph of[P.uru1,P.uru2]){if(crossed(ph.t0,t0)){hideTornados();planLanes(ph,P.tw);spawnTornados(ph.n,ph.sp)}if(crossed(ph.t1,t0))hideWander()}
+  for(const ln of lanes){if(ln.done)continue;
+    if(!ln.torn&&t>=ln.tg){const o=grabTorn();if(o){Object.assign(o,{x:DC.x+ln.cx*(DR+0.6),z:DC.z+ln.cz*(DR+0.6),vx:ln.cx*ln.v,vz:ln.cz*ln.v,on:true,dirn:true});o.g.visible=true;torns.push(o);ln.torn=o}else ln.done=true}
+    if(ln.torn&&(Math.abs(ln.torn.x)>A+3||Math.abs(ln.torn.z)>A+3)){freeTorn(ln.torn);ln.torn=null;ln.done=true;ln.mesh.visible=false}}
   for(const o of torns){o.x+=o.vx*dt;o.z+=o.vz*dt;
-    if(Math.abs(o.x)>A-2.5&&o.x*o.vx>0)o.vx=-o.vx;if(Math.abs(o.z)>A-2.5&&o.z*o.vz>0)o.vz=-o.vz;let d;
+    if(!o.dirn){if(Math.abs(o.x)>A-2.5&&o.x*o.vx>0)o.vx=-o.vx;if(Math.abs(o.z)>A-2.5&&o.z*o.vz>0)o.vz=-o.vz}let d;
     const ex=o.x-DC.x,ez=o.z-DC.z;d=Math.hypot(ex,ez);if(d<DR+2.4){const nx=ex/d,nz=ez/d,dot=o.vx*nx+o.vz*nz;if(dot<0){o.vx-=2*dot*nx;o.vz-=2*dot*nz}}
     for(const u of units)if(u.alive&&Math.hypot(u.x-o.x,u.z-o.z)<T_R)die(u,L('d_tornado'))}
   // ---- ojo de Ludra
@@ -620,6 +642,10 @@ function draw(now,rdt){
   flames.forEach((s,i)=>{s.visible=fOn&&t>=P.fire.hit;if(s.visible)s.material.opacity=0.6+0.4*Math.random()});
   // final
   const nOn=live&&t>=P.fin.cast&&t<P.fin.hit+0.9;finIn.material.opacity=nOn?(t<P.fin.hit?0.12+0.38*(t-P.fin.cast)/(P.fin.hit-P.fin.cast):0.85*(1-(t-P.fin.hit)/0.9)):0;finRim.material.opacity=nOn&&t<P.fin.hit+0.3?0.95:0;
+  // rutas marcadas
+  laneTex.offset.x=-T*1.6;
+  for(const ln of lanes){const m=ln.mesh,vis=live&&!ln.done&&t>=ln.tw;m.visible=vis;if(!vis)continue;m.position.set(DC.x,0.1,DC.z);m.rotation.z=-ln.a;
+    if(t<ln.tg){const f=(t-ln.tw)/TEL;m.material.color.set(f>0.7?0xff3048:0xff7a5a);m.material.opacity=(0.35+0.25*Math.sin(T*(f>0.7?28:12)))*Math.min(1,f*4)}else{m.material.color.set(0x8fd0ff);m.material.opacity=0.28}}
   // tornados
   swirlTex.offset.x=-T*1.8;for(const o of torns){o.g.position.set(o.x,0,o.z);o.parts[0].rotation.y=T*5;o.parts[1].rotation.y=-T*7;o.parts[2].rotation.y=T*9;o.parts[0].position.x=Math.sin(T*3+o.x)*0.25;o.parts[0].rotation.z=Math.sin(T*2+o.z)*0.06;
     const a=o.snow.geometry.attributes.position.array;o.seed.forEach((q,i)=>{const h=(q.h+T*q.v*0.35)%8,ang=q.a+T*q.v,rr=0.6+h/8*2.6+q.r;a[i*3]=Math.cos(ang)*rr;a[i*3+1]=h;a[i*3+2]=Math.sin(ang)*rr});o.snow.geometry.attributes.position.needsUpdate=true}
