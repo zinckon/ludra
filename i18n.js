@@ -15,6 +15,7 @@
 
   var T = {
     es: {
+      "name.dur": "Draupnir + Urugugu + Orbes", "name.zikel_full": "Zikel Completo",
       "badge.play": "Jugar →", "nav.ready": "Disponible", "sim.focus": "Hacé clic en el simulador para usar el teclado.", "sim.full": "Pantalla completa", "sim.open": "Abrir en pestaña nueva",
       "lang.label": "Idioma",
       "nav.home": "Inicio", "nav.sims": "Simuladores", "nav.creator": "Creador", "nav.soon": "pronto",
@@ -40,7 +41,7 @@
       "page.sanc": "Elegí el santuario que querés practicar.",
       "page.ludra": "Elegí la mecánica que querés practicar.",
       "page.purif": "Simuladores de las mecánicas del Purificatorio de Erosión.",
-      "card.ludra": "Draupnir, Urugugu, Zikel, Bingo, Deus, Orbes y la mecánica completa.",
+      "card.ludra": "Draupnir + Urugugu + Orbes, Zikel completo, Bingo y la mecánica completa.",
       "mech.card": "Practicá la mecánica de {name} paso a paso.",
       "mech.full_card": "Practicá la secuencia completa del santuario, de principio a fin.",
       "mech.page": "Practicá la mecánica de {name}.",
@@ -48,6 +49,7 @@
       "stage.title": "Simulador en desarrollo", "stage.text": "Muy pronto vas a poder practicar acá."
     },
     pt: {
+      "name.dur": "Draupnir + Urugugu + Orbes", "name.zikel_full": "Zikel Completo",
       "badge.play": "Jogar →", "nav.ready": "Disponível", "sim.focus": "Clique no simulador para usar o teclado.", "sim.full": "Tela cheia", "sim.open": "Abrir em nova aba",
       "lang.label": "Idioma",
       "nav.home": "Início", "nav.sims": "Simuladores", "nav.creator": "Criador", "nav.soon": "em breve",
@@ -73,7 +75,7 @@
       "page.sanc": "Escolha o santuário que você quer praticar.",
       "page.ludra": "Escolha a mecânica que você quer praticar.",
       "page.purif": "Simuladores das mecânicas do Purificatório da Erosão.",
-      "card.ludra": "Draupnir, Urugugu, Zikel, Bingo, Deus, Orbes e a mecânica completa.",
+      "card.ludra": "Draupnir + Urugugu + Orbes, Zikel completo, Bingo e a mecânica completa.",
       "mech.card": "Pratique a mecânica de {name} passo a passo.",
       "mech.full_card": "Pratique a sequência completa do santuário, do início ao fim.",
       "mech.page": "Pratique a mecânica de {name}.",
@@ -81,6 +83,7 @@
       "stage.title": "Simulador em desenvolvimento", "stage.text": "Em breve você poderá praticar aqui."
     },
     en: {
+      "name.dur": "Draupnir + Urugugu + Orbs", "name.zikel_full": "Full Zikel",
       "badge.play": "Play →", "nav.ready": "Available", "sim.focus": "Click the simulator to use the keyboard.", "sim.full": "Fullscreen", "sim.open": "Open in new tab",
       "lang.label": "Language",
       "nav.home": "Home", "nav.sims": "Simulators", "nav.creator": "Creator", "nav.soon": "soon",
@@ -106,7 +109,7 @@
       "page.sanc": "Choose the sanctuary you want to practice.",
       "page.ludra": "Choose the mechanic you want to practice.",
       "page.purif": "Simulators for the Erosion Purification Chamber mechanics.",
-      "card.ludra": "Draupnir, Urugugu, Zikel, Bingo, Deus, Orbs and the full mechanic.",
+      "card.ludra": "Draupnir + Urugugu + Orbs, full Zikel, Bingo and the full mechanic.",
       "mech.card": "Practice the {name} mechanic step by step.",
       "mech.full_card": "Practice the full sanctuary sequence from start to finish.",
       "mech.page": "Practice the {name} mechanic.",
@@ -114,6 +117,7 @@
       "stage.title": "Simulator in development", "stage.text": "Coming soon: you'll be able to practice here."
     },
     fr: {
+      "name.dur": "Draupnir + Urugugu + Orbes", "name.zikel_full": "Zikel complet",
       "badge.play": "Jouer →", "nav.ready": "Disponible", "sim.focus": "Clique sur le simulateur pour utiliser le clavier.", "sim.full": "Plein écran", "sim.open": "Ouvrir dans un nouvel onglet",
       "lang.label": "Langue",
       "nav.home": "Accueil", "nav.sims": "Simulateurs", "nav.creator": "Créateur", "nav.soon": "bientôt",
@@ -139,7 +143,7 @@
       "page.sanc": "Choisissez le sanctuaire sur lequel vous entraîner.",
       "page.ludra": "Choisissez la mécanique sur laquelle vous entraîner.",
       "page.purif": "Simulateurs des mécaniques du Purificatoire de l'Érosion.",
-      "card.ludra": "Draupnir, Urugugu, Zikel, Bingo, Deus, Orbes et la mécanique complète.",
+      "card.ludra": "Draupnir + Urugugu + Orbes, Zikel complet, Bingo et la mécanique complète.",
       "mech.card": "Entraînez-vous à la mécanique de {name} étape par étape.",
       "mech.full_card": "Entraînez-vous à la séquence complète du sanctuaire, du début à la fin.",
       "mech.page": "Entraînez-vous à la mécanique de {name}.",
@@ -147,6 +151,7 @@
       "stage.title": "Simulateur en développement", "stage.text": "Bientôt, vous pourrez vous entraîner ici."
     },
     it: {
+      "name.dur": "Draupnir + Urugugu + Sfere", "name.zikel_full": "Zikel completo",
       "badge.play": "Gioca →", "nav.ready": "Disponibile", "sim.focus": "Fai clic sul simulatore per usare la tastiera.", "sim.full": "Schermo intero", "sim.open": "Apri in una nuova scheda",
       "lang.label": "Lingua",
       "nav.home": "Home", "nav.sims": "Simulatori", "nav.creator": "Creatore", "nav.soon": "presto",
@@ -172,7 +177,7 @@
       "page.sanc": "Scegli il santuario su cui allenarti.",
       "page.ludra": "Scegli la meccanica su cui allenarti.",
       "page.purif": "Simulatori delle meccaniche del Purificatorio dell'Erosione.",
-      "card.ludra": "Draupnir, Urugugu, Zikel, Bingo, Deus, Sfere e la meccanica completa.",
+      "card.ludra": "Draupnir + Urugugu + Sfere, Zikel completo, Bingo e la meccanica completa.",
       "mech.card": "Allenati sulla meccanica di {name} passo dopo passo.",
       "mech.full_card": "Allenati sulla sequenza completa del santuario, dall'inizio alla fine.",
       "mech.page": "Allenati sulla meccanica di {name}.",
@@ -180,6 +185,7 @@
       "stage.title": "Simulatore in sviluppo", "stage.text": "Presto potrai allenarti qui."
     },
     ko: {
+      "name.dur": "Draupnir + Urugugu + 오브", "name.zikel_full": "Zikel 전체",
       "badge.play": "플레이 →", "nav.ready": "이용 가능", "sim.focus": "키보드를 사용하려면 시뮬레이터를 클릭하세요.", "sim.full": "전체 화면", "sim.open": "새 탭에서 열기",
       "lang.label": "언어",
       "nav.home": "홈", "nav.sims": "시뮬레이터", "nav.creator": "제작자", "nav.soon": "예정",
@@ -205,7 +211,7 @@
       "page.sanc": "연습할 성역을 선택하세요.",
       "page.ludra": "연습할 기믹을 선택하세요.",
       "page.purif": "침식의 정화소 기믹 시뮬레이터.",
-      "card.ludra": "Draupnir, Urugugu, Zikel, Bingo, Deus, 오브 및 전체 기믹.",
+      "card.ludra": "Draupnir + Urugugu + 오브, Zikel 전체, Bingo 및 전체 기믹.",
       "mech.card": "{name} 기믹을 단계별로 연습하세요.",
       "mech.full_card": "성역 전체 순서를 처음부터 끝까지 연습하세요.",
       "mech.page": "{name} 기믹을 연습하세요.",
@@ -213,6 +219,7 @@
       "stage.title": "시뮬레이터 개발 중", "stage.text": "곧 여기에서 연습할 수 있습니다."
     },
     zh: {
+      "name.dur": "Draupnir + Urugugu + 宝珠", "name.zikel_full": "完整 Zikel",
       "badge.play": "开始 →", "nav.ready": "可用", "sim.focus": "点击模拟器即可使用键盘。", "sim.full": "全屏", "sim.open": "在新标签页打开",
       "lang.label": "语言",
       "nav.home": "首页", "nav.sims": "模拟器", "nav.creator": "创作者", "nav.soon": "即将推出",
@@ -238,7 +245,7 @@
       "page.sanc": "选择你想练习的圣域。",
       "page.ludra": "选择你想练习的机制。",
       "page.purif": "侵蚀净化所机制模拟器。",
-      "card.ludra": "Draupnir、Urugugu、Zikel、Bingo、Deus、宝珠以及完整机制。",
+      "card.ludra": "Draupnir + Urugugu + 宝珠、完整 Zikel、Bingo 以及完整机制。",
       "mech.card": "一步步练习 {name} 机制。",
       "mech.full_card": "从头到尾练习圣域的完整流程。",
       "mech.page": "练习 {name} 机制。",
@@ -246,6 +253,7 @@
       "stage.title": "模拟器开发中", "stage.text": "很快就可以在这里练习了。"
     },
     tw: {
+      "name.dur": "Draupnir + Urugugu + 寶珠", "name.zikel_full": "完整 Zikel",
       "badge.play": "開始 →", "nav.ready": "可用", "sim.focus": "點擊模擬器即可使用鍵盤。", "sim.full": "全螢幕", "sim.open": "在新分頁開啟",
       "lang.label": "語言",
       "nav.home": "首頁", "nav.sims": "模擬器", "nav.creator": "創作者", "nav.soon": "即將推出",
@@ -271,7 +279,7 @@
       "page.sanc": "選擇你想練習的聖域。",
       "page.ludra": "選擇你想練習的機制。",
       "page.purif": "侵蝕淨化所機制模擬器。",
-      "card.ludra": "Draupnir、Urugugu、Zikel、Bingo、Deus、寶珠以及完整機制。",
+      "card.ludra": "Draupnir + Urugugu + 寶珠、完整 Zikel、Bingo 以及完整機制。",
       "mech.card": "一步步練習 {name} 機制。",
       "mech.full_card": "從頭到尾練習聖域的完整流程。",
       "mech.page": "練習 {name} 機制。",

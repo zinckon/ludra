@@ -11,7 +11,8 @@ Web: https://ludra-zinckon.pages.dev
 - `mazmorras.html` → `/mazmorras` (en desarrollo)
 - `santuario.html` → `/santuario`
   - `ludra.html` → `/ludra` Forja Abismal: Ludra
-    - `ludra-draupnir.html`, `ludra-urugugu.html`, `ludra-zikel.html`, `ludra-bingo.html`, `ludra-deus.html`, `ludra-orbes.html`, `ludra-completa.html`
+    - `ludra-urugugu.html` (Draupnir + Urugugu + Orbes), `ludra-zikel.html` (Zikel Completo), `ludra-bingo.html`, `ludra-completa.html`
+    - `ludra-draupnir.html`, `ludra-orbes.html`, `ludra-deus.html`: redirigen (mecánicas agrupadas o quitadas)
   - `purificatorio.html` → `/purificatorio` Purificatorio de Erosión (en desarrollo)
 - `style.css`: estilos compartidos
 - `academia-shugo.webp`: imagen de La Academia Shugo de la portada
